@@ -4,7 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "pnpm --filter api start:dev",
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
     "db:up": "docker compose up -d"
   },
   "keywords": [],
@@ -18,5 +20,8 @@
     }
   },
   "packageManager": "pnpm@12.29.0",
-  "type": "module"
+  "type": "module",
+  "devDependencies": {
+    "turbo": "^2.11.14"
+  }
 }
