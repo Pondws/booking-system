@@ -1,8 +1,19 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
+import { ConfigService } from '@nestjs/config';
+import { Env } from './config/env.schema';
+import { StandardSchemaValidationPipe } from '@nestjs/common';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
-  await app.listen(process.env.PORT ?? 8080);
+  const config = app.get<ConfigService<Env, true>>(ConfigService);
+
+  app.setGlobalPrefix("api/v1");
+  app.enableCors({ origin: config.get("CORS_ORIGINS", { infer: true }) });
+  app.useGlobalPipes(new StandardSchemaValidationPipe());
+  app.enableShutdownHooks();
+  app.getHttpAdapter().getInstance().disable("x-powered-by")
+
+  await app.listen(config.get("PORT", { infer: true }));
 }
 void bootstrap();
