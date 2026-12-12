@@ -7,7 +7,10 @@
     "dev": "turbo run dev",
     "build": "turbo run build",
     "typecheck": "turbo run typecheck",
-    "db:up": "docker compose up -d"
+    "db:up": "docker compose up -d",
+    "db:seed": "pnpm --filter api db:seed",
+    "lint": "turbo run lint",
+    "test": "turbo run test"
   },
   "keywords": [],
   "author": "",
