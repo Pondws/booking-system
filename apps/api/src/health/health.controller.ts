@@ -21,7 +21,7 @@ export class HealthController {
 
     return {
       status: "ok",
-      db: "down",
+      db: "up",
       time
     }
   }
