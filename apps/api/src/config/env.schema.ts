@@ -7,6 +7,7 @@ export const envSchema = z.object({
     .string()
     .default("http://localhost:3000")
     .transform((s) => s.split(",").map((x) => x.trim()).filter(Boolean)),
+  NODE_ENV: z.enum(["dev", "test", "prod"]).default("dev")
 })
 
 export type Env = z.infer<typeof envSchema>
