@@ -77,4 +77,14 @@ export class AuthService {
     if (!session || session.expiresAt <= new Date()) return null;
     return session.user;
   }
+
+  async logout(token: unknown): Promise<void> {
+    if (typeof token !== "string") return;
+    await this.prisma.session.deleteMany({ where: { tokenHash: hashSessionToken(token) } })
+  }
+
+  async logoutAll(userId: string): Promise<void> {
+    if (!userId) throw new Error("logoutAll: userId is required");
+    await this.prisma.session.deleteMany({ where: { userId } })
+  }
 }
