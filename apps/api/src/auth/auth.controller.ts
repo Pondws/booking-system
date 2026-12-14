@@ -1,4 +1,4 @@
-import { Body, Controller, Get, HttpCode, Post, Req, Res, UnauthorizedException } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, Post, Res } from '@nestjs/common';
 import {
   loginInputSchema,
   registerInputSchema,
@@ -6,10 +6,11 @@ import {
   type RegisterInput,
   type LoginInput,
 } from '@booking/shared';
-import type { Request, Response } from 'express';
+import type { Response } from 'express';
 import { AuthService } from './auth.service';
 import { Env } from '../config/env.schema';
 import { ConfigService } from '@nestjs/config';
+import { CurrentUser, Public } from './decorator';
 
 export const SESSION_COOKIE = "sid";
 @Controller('auth')
@@ -24,6 +25,7 @@ export class AuthController {
     return this.auth.register(body);
   }
 
+  @Public()
   @Post("login")
   @HttpCode(200)
   async login(
@@ -42,9 +44,7 @@ export class AuthController {
   }
 
   @Get("me")
-  async me(@Req() req: Request): Promise<PublicUser> {
-    const user = await this.auth.findSessionUser(req.cookies?.[SESSION_COOKIE]);
-    if (!user) throw new UnauthorizedException();
+  me(@CurrentUser() user: PublicUser): PublicUser {
     return user;
   }
 }
