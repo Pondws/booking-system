@@ -1,4 +1,4 @@
-import { Body, Controller, Get, HttpCode, Post, Res } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, Post, Req, Res } from '@nestjs/common';
 import {
   loginInputSchema,
   registerInputSchema,
@@ -6,7 +6,7 @@ import {
   type RegisterInput,
   type LoginInput,
 } from '@booking/shared';
-import type { Response } from 'express';
+import type { Request, Response } from 'express';
 import { AuthService } from './auth.service';
 import { Env } from '../config/env.schema';
 import { ConfigService } from '@nestjs/config';
@@ -20,6 +20,16 @@ export class AuthController {
     private readonly config: ConfigService<Env, true>,
   ) { }
 
+  private cookieOptions() {
+    return {
+      httpOnly: true,
+      secure: this.config.get("NODE_ENV", { infer: true }) === 'prod',
+      sameSite: "lax" as const,
+      path: "/",
+    };
+  }
+
+  @Public()
   @Post("register")
   register(@Body({ schema: registerInputSchema }) body: RegisterInput): Promise<PublicUser> {
     return this.auth.register(body);
@@ -34,10 +44,7 @@ export class AuthController {
   ): Promise<PublicUser> {
     const { user, token, expiresAt } = await this.auth.login(body);
     res.cookie(SESSION_COOKIE, token, {
-      httpOnly: true,
-      secure: this.config.get("NODE_ENV", { infer: true }) === "prod",
-      sameSite: "lax",
-      path: "/",
+      ...this.cookieOptions(),
       expires: expiresAt
     });
     return user;
@@ -46,5 +53,19 @@ export class AuthController {
   @Get("me")
   me(@CurrentUser() user: PublicUser): PublicUser {
     return user;
+  }
+
+  @Post("logout")
+  @HttpCode(204)
+  async logout(@Req() req: Request, @Res({ passthrough: true }) res: Response): Promise<void> {
+    await this.auth.logout(req.cookies?.[SESSION_COOKIE]);
+    res.clearCookie(SESSION_COOKIE, this.cookieOptions());
+  }
+
+  @Post("logout-all")
+  @HttpCode(204)
+  async logoutAll(@CurrentUser() user: PublicUser, @Res({ passthrough: true }) res: Response): Promise<void> {
+    await this.auth.logoutAll(user.id);
+    res.clearCookie(SESSION_COOKIE, this.cookieOptions());
   }
 }
