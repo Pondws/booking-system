@@ -10,7 +10,7 @@ import type { Request, Response } from 'express';
 import { AuthService } from './auth.service';
 import { Env } from '../config/env.schema';
 import { ConfigService } from '@nestjs/config';
-import { CurrentUser, Public } from './decorator';
+import { CurrentUser, Public } from './decorators';
 import { Throttle } from '@nestjs/throttler';
 
 export const SESSION_COOKIE = "sid";

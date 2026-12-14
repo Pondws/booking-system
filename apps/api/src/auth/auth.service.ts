@@ -10,7 +10,8 @@ const publicUserSelect = {
   id: true,
   email: true,
   name: true,
-  role: true
+  role: true,
+  shopId: true
 } as const;
 
 export const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000; //  7 days
