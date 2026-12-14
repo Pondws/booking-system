@@ -19,8 +19,10 @@ export const publicUserSchema = z.object({
   email: z.email(),
   name: z.string(),
   role: roleSchema,
+  shopId: z.uuid().nullable(),
 });
 
 export type RegisterInput = z.infer<typeof registerInputSchema>;
 export type LoginInput = z.infer<typeof loginInputSchema>;
 export type PublicUser = z.infer<typeof publicUserSchema>;
+export type Role = z.infer<typeof roleSchema>;

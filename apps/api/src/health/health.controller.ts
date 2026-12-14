@@ -1,7 +1,7 @@
 import { Controller, Get, ServiceUnavailableException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { HealthResponse } from "@booking/shared"
-import { Public } from '../auth/decorator';
+import { Public } from '../auth/decorators';
 
 @Public()
 @Controller('health')
