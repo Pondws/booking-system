@@ -11,8 +11,10 @@ import { AuthService } from './auth.service';
 import { Env } from '../config/env.schema';
 import { ConfigService } from '@nestjs/config';
 import { CurrentUser, Public } from './decorator';
+import { Throttle } from '@nestjs/throttler';
 
 export const SESSION_COOKIE = "sid";
+const AUTH_LIMIT = { default: { limit: 5, ttl: 60_000 } }
 @Controller('auth')
 export class AuthController {
   constructor(
@@ -30,12 +32,14 @@ export class AuthController {
   }
 
   @Public()
+  @Throttle(AUTH_LIMIT)
   @Post("register")
   register(@Body({ schema: registerInputSchema }) body: RegisterInput): Promise<PublicUser> {
     return this.auth.register(body);
   }
 
   @Public()
+  @Throttle(AUTH_LIMIT)
   @Post("login")
   @HttpCode(200)
   async login(
