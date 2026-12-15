@@ -27,8 +27,8 @@ model User {
   role         Role      @default(CUSTOMER)
   shopId       String?   @db.Uuid
   shop         Shop?     @relation(fields: [shopId], references: [id], onDelete: Restrict)
-  createdAt    DateTime  @default(now())
-  updatedAt    DateTime  @updatedAt
+  createdAt    DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime  @updatedAt @db.Timestamptz(3)
   sessions     Session[]
 
   @@index([shopId])
@@ -39,8 +39,8 @@ model Session {
   tokenHash String   @unique
   userId    String   @db.Uuid
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  createdAt DateTime @default(now())
-  expiresAt DateTime
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  expiresAt DateTime @db.Timestamptz(3)
 
   @@index([userId])
 }
@@ -50,6 +50,6 @@ model Shop {
   slug      String   @unique
   name      String
   timezone  String   @default("Asia/Bangkok")
-  createdAt DateTime @default(now())
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
   users     User[]
 }
