@@ -19,6 +19,11 @@ enum Role {
   OWNER
 }
 
+enum Status {
+  ACTIVE
+  INACTIVE
+}
+
 model User {
   id           String    @id @default(dbgenerated("uuidv7()")) @db.Uuid
   email        String    @unique
@@ -46,10 +51,25 @@ model Session {
 }
 
 model Shop {
-  id        String   @id @default(dbgenerated("uuidv7()")) @db.Uuid
-  slug      String   @unique
+  id        String    @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  slug      String    @unique
   name      String
-  timezone  String   @default("Asia/Bangkok")
-  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  timezone  String    @default("Asia/Bangkok")
+  createdAt DateTime  @default(now()) @db.Timestamptz(3)
   users     User[]
+  services  Service[]
+}
+
+model Service {
+  id          String   @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  shopId      String   @db.Uuid
+  shop        Shop     @relation(fields: [shopId], references: [id], onDelete: Restrict)
+  name        String
+  durationMin Int
+  price       Decimal  @db.Decimal(10, 2)
+  status      Status   @default(ACTIVE)
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @db.Timestamptz(3)
+
+  @@unique([shopId, name])
 }
