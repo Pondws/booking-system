@@ -1,3 +1,6 @@
+-- CreateEnum
+CREATE TYPE "Status" AS ENUM ('ACTIVE', 'INACTIVE');
+
 -- CreateTable
 CREATE TABLE "Service" (
     "id" UUID NOT NULL DEFAULT uuidv7(),
@@ -5,7 +8,7 @@ CREATE TABLE "Service" (
     "name" TEXT NOT NULL,
     "durationMin" INTEGER NOT NULL,
     "price" DECIMAL(10,2) NOT NULL,
-    "isActive" BOOLEAN NOT NULL DEFAULT true,
+    "status" "Status" NOT NULL DEFAULT 'ACTIVE',
     "createdAt" TIMESTAMPTZ(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMPTZ(3) NOT NULL,
 
