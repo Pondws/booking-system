@@ -6,6 +6,8 @@ import { envSchema } from './config/env.schema';
 import { AuthModule } from './auth/auth.module';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { ShopModule } from './shop/shop.module';
+import { CatalogModule } from './catalog/catalog.module';
+import { CatalogService } from './catalog/catalog.service';
 
 @Module({
   imports: [
@@ -15,6 +17,8 @@ import { ShopModule } from './shop/shop.module';
     HealthModule,
     AuthModule,
     ShopModule,
+    CatalogModule,
   ],
+  providers: [CatalogService],
 })
 export class AppModule { }

@@ -25,7 +25,7 @@ export class AuthController {
   private cookieOptions() {
     return {
       httpOnly: true,
-      secure: this.config.get("NODE_ENV", { infer: true }) === 'prod',
+      secure: this.config.get("NODE_ENV", { infer: true }) === 'production',
       sameSite: "lax" as const,
       path: "/",
     };
