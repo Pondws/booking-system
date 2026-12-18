@@ -1,10 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { serviceSchema } from "@booking/shared";
-import type {
-  Service,
-  CreateServiceInput,
-  UpdateServiceInput,
-  ServiceStatus
+import {
+  serviceSchema,
+  type Service,
+  type CreateServiceInput,
+  type UpdateServiceInput,
+  type ServiceStatus
 } from "@booking/shared";
 import { apiGet, apiPost, apiPatch } from "@/lib/api-client";
 
