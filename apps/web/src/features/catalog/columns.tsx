@@ -4,10 +4,9 @@ import { ColumnDef } from "@tanstack/react-table";
 import type { DataTableFeatures } from "@/components/data-table";
 import { z } from "zod";
 import { serviceSchema } from "@booking/shared";
-import { Badge } from "@/components/ui/badge";
 import { formatBaht, formatDuration } from "@/lib/format";
-import { ServiceRowActions } from "./service-row-actions";
 import { ServiceStatusMenu } from "./service-status-menu";
+import { EditServiceButton } from "./service-dialog-button";
 
 type Service = z.output<typeof serviceSchema>;
 
@@ -29,7 +28,7 @@ export const shopServiceColumns: ColumnDef<DataTableFeatures, Service>[] = [
     cell: ({ row }) => formatBaht(row.original.price),
     meta: { className: "w-[20%] text-right tabular-nums" },
   },
- {
+  {
     accessorKey: "status",
     header: "สถานะ",
     cell: ({ row }) => {
@@ -37,5 +36,11 @@ export const shopServiceColumns: ColumnDef<DataTableFeatures, Service>[] = [
       return <ServiceStatusMenu id={id} name={name} status={status} />;
     },
     meta: { className: "w-[20%]" },
+  },
+  {
+    id: "actions",
+    header: () => <span className="sr-only">การจัดการ</span>,
+    cell: ({ row }) => <EditServiceButton service={row.original} />,
+    meta: { className: "w-[5%] text-right" },
   },
 ];

@@ -1,10 +1,17 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { serviceSchema } from "@booking/shared";
-import { apiGet, apiPatch } from "@/lib/api-client";
-import z from "zod";
+import type {
+  Service,
+  CreateServiceInput,
+  UpdateServiceInput,
+  ServiceStatus
+} from "@booking/shared";
+import { apiGet, apiPost, apiPatch } from "@/lib/api-client";
 
-type Service = z.output<typeof serviceSchema>;
-type SetStatusInput = { id: string; status: Service["status"] };
+const paths = {
+  shopServices: "/shop/services",
+  shopService: (id: string) => `/shop/services/${encodeURIComponent(id)}`,
+} as const;
 
 export const catalogKeys = {
   all: ["catalog"] as const,
@@ -15,7 +22,7 @@ export const catalogKeys = {
 export function useShopServices() {
   return useQuery({
     queryKey: catalogKeys.shop(),
-    queryFn: () => apiGet("/shop/services", serviceSchema.array()),
+    queryFn: () => apiGet(paths.shopServices, serviceSchema.array()),
   });
 }
 
@@ -23,8 +30,8 @@ export function useSetServiceStatus() {
   const qc = useQueryClient()
 
   return useMutation({
-    mutationFn: ({ id, status }: SetStatusInput) =>
-      apiPatch(`/shop/services/${encodeURIComponent(id)}`, { status }, serviceSchema),
+    mutationFn: ({ id, status }: ServiceStatus) =>
+      apiPatch(paths.shopService(id), { status }, serviceSchema),
 
     onMutate: async ({ id, status }) => {
       await qc.cancelQueries({ queryKey: catalogKeys.shop() });
@@ -41,4 +48,21 @@ export function useSetServiceStatus() {
 
     onSettled: () => qc.invalidateQueries({ queryKey: catalogKeys.all }),
   })
+}
+
+export function useCreateService() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: CreateServiceInput) => apiPost(paths.shopServices, body, serviceSchema),
+    onSuccess: () => qc.invalidateQueries({ queryKey: catalogKeys.all }),
+  });
+}
+
+export function useUpdateService() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, body }: { id: string; body: UpdateServiceInput }) =>
+      apiPatch(paths.shopService(id), body, serviceSchema),
+    onSuccess: () => qc.invalidateQueries({ queryKey: catalogKeys.all }),
+  });
 }

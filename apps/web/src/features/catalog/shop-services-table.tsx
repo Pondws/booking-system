@@ -16,7 +16,6 @@ export function ShopServicesTable() {
       getRowId={(s) => s.id}
       isLoading={isPending}
       emptyMessage="ยังไม่มีบริการ"
-      rowClassName={(s) => (s.status === "ACTIVE" ? undefined : "text-muted-foreground")}
       className="min-w-140"
     />
   );
