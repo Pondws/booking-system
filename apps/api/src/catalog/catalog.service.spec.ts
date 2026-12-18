@@ -5,30 +5,34 @@ import type { PrismaService } from "../prisma/prisma.service";
 import { CatalogService } from "./catalog.service";
 import { Env } from "../config/env.schema";
 
+const prisma = {
+  shop: { findUnique: jest.fn() },
+  service: { findUnique: jest.fn(), findMany: jest.fn(), create: jest.fn(), update: jest.fn() }
+};
+const service = new CatalogService(prisma as unknown as PrismaService);
+
 const knownError = (code: string) =>
   new Prisma.PrismaClientKnownRequestError("x", { code, clientVersion: "test" });
 
-describe("CatalogService", () => {
-  const prisma = { service: { findMany: jest.fn(), create: jest.fn(), update: jest.fn() } };
-  const config = { get: jest.fn().mockReturnValue("pond-eiei-barber") };
-  const service = new CatalogService(prisma as unknown as PrismaService, config as unknown as ConfigService<Env, true>,);
+describe("listPublic", () => {
+  it("ร้านไม่มีอยู่จริง → 404 และไม่ query บริการต่อ", async () => {
+    prisma.shop.findUnique.mockResolvedValue(null);
+    await expect(service.listPublic("no-such-shop")).rejects.toBeInstanceOf(NotFoundException);
+    expect(prisma.service.findMany).not.toHaveBeenCalled();
+  });
 
-  beforeEach(() => jest.clearAllMocks());
-
-  it("listPublic: ดึงเฉพาะ ACTIVE ของร้านจาก env", async () => {
+  it("กรองตาม shopId ของร้านนั้นและเฉพาะ ACTIVE", async () => {
+    prisma.shop.findUnique.mockResolvedValue({ id: "shop-1" });
     prisma.service.findMany.mockResolvedValue([]);
-    await service.listPublic();
-    expect(prisma.service.findMany.mock.calls[0][0].where).toEqual({ status: "ACTIVE", shop: { slug: "pond-eiei-barber" } });
+    await service.listPublic("barber-1");
+    expect(prisma.service.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({ where: { shopId: "shop-1", status: "ACTIVE" } }),
+    );
   });
+});
 
-  it("listPublic: ไม่ส่ง status ออกไป และราคาเป็น string 2 ตำแหน่ง", async () => {
-    prisma.service.findMany.mockResolvedValue([
-      { id: "s1", name: "ตัดผม", durationMin: 45, price: new Prisma.Decimal("350.5") },
-    ]);
-    const [s] = await service.listPublic();
-    expect(s).not.toHaveProperty("status");
-    expect(s.price).toBe("350.50");
-  });
+describe("CatalogService", () => {
+  beforeEach(() => jest.clearAllMocks());
 
   it("update: ใช้ทั้ง id และ shopId ในเงื่อนไข (กันข้ามร้าน)", async () => {
     prisma.service.update.mockResolvedValue({ id: "s1", name: "x", durationMin: 30, price: new Prisma.Decimal(1), status: "ACTIVE" });

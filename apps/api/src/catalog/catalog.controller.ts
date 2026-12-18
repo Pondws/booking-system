@@ -9,6 +9,7 @@ import {
   type Service,
   type CreateServiceInput,
   type UpdateServiceInput,
+  shopSlugSchema,
 } from '@booking/shared';
 import z from 'zod';
 
@@ -19,14 +20,14 @@ function shopIdOf(user: PublicUser): string {
   return user.shopId;
 }
 
-@Controller('services')
+@Controller('shops/:slug/services')
 export class PublicServicesController {
   constructor(private readonly catalog: CatalogService) { }
 
   @Public()
   @Get()
-  list(): Promise<PublicService[]> {
-    return this.catalog.listPublic()
+  list(@Param("slug", { schema: shopSlugSchema }) slug: string) {
+    return this.catalog.listPublic(slug)
   }
 }
 
@@ -34,7 +35,6 @@ export class PublicServicesController {
 @Controller('shop/services')
 export class ShopServicesController {
   constructor(private readonly catalog: CatalogService) { }
-
 
   @Get()
   list(@CurrentUser() user: PublicUser): Promise<Service[]> {

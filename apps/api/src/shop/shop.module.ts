@@ -1,7 +1,8 @@
 import { Module } from '@nestjs/common';
 import { ShopController } from './shop.controller';
+import { PublicShopController } from './public-shop.controller';
 
 @Module({
-  controllers: [ShopController]
+  controllers: [PublicShopController, ShopController]
 })
 export class ShopModule {}
