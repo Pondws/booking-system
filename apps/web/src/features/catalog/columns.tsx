@@ -6,6 +6,8 @@ import { z } from "zod";
 import { serviceSchema } from "@booking/shared";
 import { Badge } from "@/components/ui/badge";
 import { formatBaht, formatDuration } from "@/lib/format";
+import { ServiceRowActions } from "./service-row-actions";
+import { ServiceStatusMenu } from "./service-status-menu";
 
 type Service = z.output<typeof serviceSchema>;
 
@@ -27,12 +29,12 @@ export const shopServiceColumns: ColumnDef<DataTableFeatures, Service>[] = [
     cell: ({ row }) => formatBaht(row.original.price),
     meta: { className: "w-[20%] text-right tabular-nums" },
   },
-  {
+ {
     accessorKey: "status",
     header: "สถานะ",
     cell: ({ row }) => {
-      const on = row.original.status === "ACTIVE";
-      return <Badge variant={on ? "default" : "secondary"}>{on ? "เปิดให้จอง" : "ปิดชั่วคราว"}</Badge>;
+      const { id, name, status } = row.original;
+      return <ServiceStatusMenu id={id} name={name} status={status} />;
     },
     meta: { className: "w-[20%]" },
   },

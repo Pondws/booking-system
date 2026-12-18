@@ -43,6 +43,14 @@ export async function apiPostVoid(path: string, body?: unknown): Promise<void> {
   }
 }
 
+export async function apiPatch<S extends z.ZodType>(path: string, body: unknown, schema: S): Promise<z.output<S>> {
+  try {
+    return schema.parse((await http.patch(path, body)).data);
+  } catch (e) {
+    rethrow(e);
+  }
+}
+
 export function errorMessage(err: unknown): string {
   if (err instanceof ApiError) {
     if (err.status === 429) return "ลองบ่อยเกินไป กรุณารอสักครู่แล้วลองใหม่";
