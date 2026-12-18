@@ -5,7 +5,6 @@ import {
   createServiceSchema,
   updateServiceSchema,
   type PublicUser,
-  type PublicService,
   type Service,
   type CreateServiceInput,
   type UpdateServiceInput,

@@ -1,12 +1,10 @@
 import { ConflictException, Injectable, NotFoundException } from "@nestjs/common";
-import { ConfigService } from "@nestjs/config";
 import type {
   CreateServiceInput,
   PublicService,
   Service,
   UpdateServiceInput,
 } from "@booking/shared";
-import type { Env } from "../config/env.schema";
 import { Prisma } from "../generated/prisma/client";
 import { PrismaService } from "../prisma/prisma.service";
 

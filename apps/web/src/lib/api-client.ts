@@ -62,3 +62,8 @@ export function errorMessage(err: unknown): string {
   }
   return "เกิดข้อผิดพลาด กรุณาลองใหม่";
 }
+
+export function shouldRetry(failureCount: number, error: unknown) {
+  if (error instanceof ApiError && error.status !== undefined && error.status < 500) return false;
+  return failureCount < 2;
+}

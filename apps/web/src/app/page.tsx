@@ -1,12 +1,7 @@
-import { AuthStatus } from "@/features/auth/auth-status";
-import { HealthCard } from "@/features/health/health-card";
+import { redirect } from "next/navigation";
 
 export default function Home() {
-  return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-6 p-6">
-      <h1 className="text-2xl font-bold">Booking System</h1>
-      <AuthStatus />
-      <HealthCard />
-    </main>
-  );
+  const slug = process.env.DEFAULT_SHOP_SLUG;
+  if (!slug) throw new Error("DEFAULT_SHOP_SLUG is not set");
+  redirect(`/shops/${encodeURIComponent(slug)}`);
 }

@@ -132,3 +132,14 @@
     @apply font-sans;
   }
 }
+
+@utility container {
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--container-6xl);
+  padding-inline: --spacing(4);
+
+  @variant sm {
+    padding-inline: --spacing(6);
+  }
+}

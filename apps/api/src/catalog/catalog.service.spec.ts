@@ -1,9 +1,7 @@
 import { ConflictException, NotFoundException } from "@nestjs/common";
-import type { ConfigService } from "@nestjs/config";
 import { Prisma } from "../generated/prisma/client";
 import type { PrismaService } from "../prisma/prisma.service";
 import { CatalogService } from "./catalog.service";
-import { Env } from "../config/env.schema";
 
 const prisma = {
   shop: { findUnique: jest.fn() },
