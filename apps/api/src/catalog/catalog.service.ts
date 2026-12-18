@@ -1,12 +1,10 @@
 import { ConflictException, Injectable, NotFoundException } from "@nestjs/common";
-import { ConfigService } from "@nestjs/config";
 import type {
   CreateServiceInput,
   PublicService,
   Service,
   UpdateServiceInput,
 } from "@booking/shared";
-import type { Env } from "../config/env.schema";
 import { Prisma } from "../generated/prisma/client";
 import { PrismaService } from "../prisma/prisma.service";
 
@@ -37,15 +35,21 @@ const toPublicService = (r: PublicServiceRow): PublicService => ({
 
 @Injectable()
 export class CatalogService {
-  constructor(
-    private readonly prisma: PrismaService,
-    private readonly config: ConfigService<Env, true>,
-  ) {}
+  constructor(private readonly prisma: PrismaService) {}
 
-  async listPublic(): Promise<PublicService[]> {
-    const slug = this.config.get("DEFAULT_SHOP_SLUG", { infer: true });
+  async listPublic(slug: string): Promise<PublicService[]> { 
+    const shop = await this.prisma.shop.findUnique({
+      where: { slug },
+      select: {
+        id: true,
+        name: true,
+        timezone: true
+      }
+    });
+    if (!shop) throw new NotFoundException("ไม่พบร้านนี้")
+
     const rows = await this.prisma.service.findMany({
-      where: { status: "ACTIVE", shop: { slug } },
+      where: { shopId: shop.id, status: "ACTIVE" },
       select: publicServiceSelect,
       orderBy: { name: "asc" },
     });

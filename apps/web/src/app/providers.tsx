@@ -3,12 +3,13 @@
 import { useState, ReactNode } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/sonner";
+import { shouldRetry } from "@/lib/api-client";
 
 export function Providers({ children }: { children: ReactNode }) {
   const [client] = useState(
     () => new QueryClient({
       defaultOptions: {
-        queries: { retry: 1, staleTime: 10_000 },
+        queries: { retry: shouldRetry, staleTime: 10_000 },
         mutations: { networkMode: "always" }
       },
     }),
