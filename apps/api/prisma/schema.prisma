@@ -82,13 +82,14 @@ model Service {
 }
 
 model BusinessHour {
+  id       String @id @default(dbgenerated("uuidv7()")) @db.Uuid
   shopId   String @db.Uuid
   weekday  Int
   openMin  Int
   closeMin Int
   shop     Shop   @relation(fields: [shopId], references: [id], onDelete: Cascade)
 
-  @@id([shopId, weekday])
+  @@index([shopId, weekday])
 }
 
 model Holiday {
