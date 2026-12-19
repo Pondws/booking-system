@@ -51,13 +51,20 @@ model Session {
 }
 
 model Shop {
-  id        String    @id @default(dbgenerated("uuidv7()")) @db.Uuid
-  slug      String    @unique
+  id        String   @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  slug      String   @unique
   name      String
-  timezone  String    @default("Asia/Bangkok")
-  createdAt DateTime  @default(now()) @db.Timestamptz(3)
-  users     User[]
-  services  Service[]
+  timezone  String   @default("Asia/Bangkok")
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  cancelBeforeHours Int @default(2)
+  remindBeforeHours Int @default(24)
+  bookAheadDays     Int @default(30)
+
+  users         User[]
+  services      Service[]
+  businessHours BusinessHour[]
+  holidays      Holiday[]
 }
 
 model Service {
@@ -72,4 +79,27 @@ model Service {
   updatedAt   DateTime @updatedAt @db.Timestamptz(3)
 
   @@unique([shopId, name])
+}
+
+model BusinessHour {
+  id       String @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  shopId   String @db.Uuid
+  weekday  Int
+  openMin  Int
+  closeMin Int
+  shop     Shop   @relation(fields: [shopId], references: [id], onDelete: Cascade)
+
+  @@index([shopId, weekday])
+}
+
+model Holiday {
+  id        String   @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  shopId    String   @db.Uuid
+  startDate DateTime @db.Date
+  endDate   DateTime @db.Date
+  note      String?
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  shop      Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
+
+  @@index([shopId, startDate])
 }
