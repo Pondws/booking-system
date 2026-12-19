@@ -11,13 +11,9 @@ import {
   shopSlugSchema,
 } from '@booking/shared';
 import z from 'zod';
+import { shopIdOf } from '../common/shop-id-of';
 
 const idSchema = z.uuid();
-
-function shopIdOf(user: PublicUser): string {
-  if (!user.shopId) throw new ForbiddenException();
-  return user.shopId;
-}
 
 @Controller('shops/:slug/services')
 export class PublicServicesController {
