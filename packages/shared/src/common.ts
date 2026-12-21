@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+export const idSchema = z.uuid({ error: "รหัสไม่ถูกต้อง" })
+
 export const moneySchema = z
   .string({ error: "กรุณากรอกราคา" })
   .trim()

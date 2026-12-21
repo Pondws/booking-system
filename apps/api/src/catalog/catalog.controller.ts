@@ -1,4 +1,4 @@
-import { Body, Controller, ForbiddenException, Get, Param, Patch, Post } from '@nestjs/common';
+import { Body, Controller, Get, Param, Patch, Post } from '@nestjs/common';
 import { CatalogService } from './catalog.service';
 import { CurrentUser, Public, Roles } from '../auth/decorators';
 import {
@@ -9,11 +9,9 @@ import {
   type CreateServiceInput,
   type UpdateServiceInput,
   shopSlugSchema,
+  idSchema,
 } from '@booking/shared';
-import z from 'zod';
 import { shopIdOf } from '../common/shop-id-of';
-
-const idSchema = z.uuid();
 
 @Controller('shops/:slug/services')
 export class PublicServicesController {
