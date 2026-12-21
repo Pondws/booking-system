@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-const DAY_MS = 26 * 60 * 60 * 1000;
+const DAY_MS = 24 * 60 * 60 * 1000;
 const MAX_DAYS = 366;
 
 const dateSchema = z.iso.date({ error: "วันที่ไม่ถูกต้อง" })
@@ -29,7 +29,7 @@ export const createHolidaySchema = z
 				message: "วันสุดท้ายต้องไม่ก่อนวันแรก",
 				path: ["endDate"]
 			});
-			return
+			return;
 		}
 		const days = (Date.parse(h.endDate) - Date.parse(h.startDate)) / DAY_MS + 1;
 		if (days > MAX_DAYS) {
@@ -42,4 +42,4 @@ export const createHolidaySchema = z
 	});
 
 export type Holiday = z.infer<typeof holidaySchema>;
-export type createHolidayInput = z.infer<typeof createHolidaySchema>
+export type CreateHolidayInput = z.infer<typeof createHolidaySchema>
