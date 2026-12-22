@@ -1,12 +1,13 @@
 import { Injectable } from "@nestjs/common";
 import { PrismaService } from "../prisma/prisma.service";
 import { ShopSettings, UpdateShopSettingInput } from "@booking/shared";
+import { Prisma } from "../generated/prisma/client";
 
 const settingSelect = {
   cancelBeforeHours: true,
   remindBeforeHours: true,
   bookAheadDays: true,
-} as const
+} satisfies Prisma.ShopSelect;
 
 @Injectable()
 export class ShopService {

@@ -7,8 +7,6 @@ import { AuthModule } from './auth/auth.module';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { ShopModule } from './shop/shop.module';
 import { CatalogModule } from './catalog/catalog.module';
-import { CatalogService } from './catalog/catalog.service';
-import { ScheduleService } from './schedule/schedule.service';
 import { ScheduleModule } from './schedule/schedule.module';
 
 @Module({
@@ -22,6 +20,5 @@ import { ScheduleModule } from './schedule/schedule.module';
     CatalogModule,
     ScheduleModule,
   ],
-  providers: [CatalogService, ScheduleService],
 })
 export class AppModule { }

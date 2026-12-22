@@ -1,12 +1,13 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { BusinessHour, PublicHours } from '@booking/shared';
+import { Prisma } from '../generated/prisma/client';
 
 const hourSelect = {
   weekday: true,
   openMin: true,
   closeMin: true
-} as const
+} satisfies Prisma.BusinessHourSelect
 
 @Injectable()
 export class ScheduleService {
