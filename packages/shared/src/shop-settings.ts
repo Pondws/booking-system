@@ -1,9 +1,9 @@
 import { z } from "zod";
 
-const intBetween = (min: number, max: number, unit: string) => {
+function intBetween(min: number, max: number, unit: string) {
   const error = `ต้องเป็นจำนวนเต็ม ${min}–${max} ${unit}`;
   return z.int({ error }).min(min, { error }).max(max, { error });
-};
+}
 
 export const shopSettingsSchema = z.object({
   cancelBeforeHours: intBetween(0, 168, "ชั่วโมง"),

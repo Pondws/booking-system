@@ -1,5 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { publicShopSchema, shopSettingsSchema, type UpdateShopSettingsInput } from "@booking/shared";
+import {
+  publicShopSchema,
+  shopSettingsSchema,
+  type UpdateShopSettingsInput,
+} from "@booking/shared";
 import { apiGet, apiPatch } from "@/lib/api-client";
 
 const paths = {
@@ -30,7 +34,8 @@ export function useShopSettings() {
 export function useUpdateShopSettings() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (body: UpdateShopSettingsInput) => apiPatch(paths.settings, body, shopSettingsSchema),
+    mutationFn: (body: UpdateShopSettingsInput) =>
+      apiPatch(paths.settings, body, shopSettingsSchema),
     onSuccess: (data) => qc.setQueryData(shopKeys.settings(), data),
   });
 }
