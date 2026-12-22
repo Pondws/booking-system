@@ -15,18 +15,26 @@ export function LoginForm() {
   const router = useRouter();
   const params = useSearchParams();
   const login = useLogin();
-  const { register, handleSubmit, formState: { errors } } = useForm({
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm({
     resolver: zodResolver(loginInputSchema),
     defaultValues: { email: "", password: "" },
   });
 
   const onSubmit = handleSubmit((data) =>
-    login.mutate(data, { onSuccess: () => router.replace(safeNext(params.get("next"))) }),
+    login.mutate(data, {
+      onSuccess: () => router.replace(safeNext(params.get("next"))),
+    }),
   );
 
   return (
     <Card className="w-full max-w-sm">
-      <CardHeader><CardTitle>เข้าสู่ระบบ</CardTitle></CardHeader>
+      <CardHeader>
+        <CardTitle>เข้าสู่ระบบ</CardTitle>
+      </CardHeader>
       <CardContent>
         <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
           <div className="flex flex-col gap-2">
@@ -47,9 +55,20 @@ export function LoginForm() {
               {...register("password")}
             />
           </div>
-          {login.error && <p role="alert" className="text-sm text-destructive">{errorMessage(login.error)}</p>}
-          <Button type="submit" disabled={login.isPending}>{login.isPending ? "กำลังเข้าสู่ระบบ…" : "เข้าสู่ระบบ"}</Button>
-          <p className="text-sm text-muted-foreground">ยังไม่มีบัญชี? <Link href="/register" className="underline">สมัครสมาชิก</Link></p>
+          {login.error && (
+            <p role="alert" className="text-sm text-destructive">
+              {errorMessage(login.error)}
+            </p>
+          )}
+          <Button type="submit" disabled={login.isPending}>
+            {login.isPending ? "กำลังเข้าสู่ระบบ…" : "เข้าสู่ระบบ"}
+          </Button>
+          <p className="text-sm text-muted-foreground">
+            ยังไม่มีบัญชี?{" "}
+            <Link href="/register" className="underline">
+              สมัครสมาชิก
+            </Link>
+          </p>
         </form>
       </CardContent>
     </Card>

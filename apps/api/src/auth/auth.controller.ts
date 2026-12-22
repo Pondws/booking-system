@@ -1,4 +1,12 @@
-import { Body, Controller, Get, HttpCode, Post, Req, Res } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  HttpCode,
+  Post,
+  Req,
+  Res,
+} from '@nestjs/common';
 import {
   loginInputSchema,
   registerInputSchema,
@@ -13,34 +21,36 @@ import { ConfigService } from '@nestjs/config';
 import { CurrentUser, Public } from './decorators';
 import { Throttle } from '@nestjs/throttler';
 
-export const SESSION_COOKIE = "sid";
-const AUTH_LIMIT = { default: { limit: 5, ttl: 60_000 } }
+export const SESSION_COOKIE = 'sid';
+const AUTH_LIMIT = { default: { limit: 5, ttl: 60_000 } };
 @Controller('auth')
 export class AuthController {
   constructor(
     private readonly auth: AuthService,
     private readonly config: ConfigService<Env, true>,
-  ) { }
+  ) {}
 
   private cookieOptions() {
     return {
       httpOnly: true,
-      secure: this.config.get("NODE_ENV", { infer: true }) === 'production',
-      sameSite: "lax" as const,
-      path: "/",
+      secure: this.config.get('NODE_ENV', { infer: true }) === 'production',
+      sameSite: 'lax' as const,
+      path: '/',
     };
   }
 
   @Public()
   @Throttle(AUTH_LIMIT)
-  @Post("register")
-  register(@Body({ schema: registerInputSchema }) body: RegisterInput): Promise<PublicUser> {
+  @Post('register')
+  register(
+    @Body({ schema: registerInputSchema }) body: RegisterInput,
+  ): Promise<PublicUser> {
     return this.auth.register(body);
   }
 
   @Public()
   @Throttle(AUTH_LIMIT)
-  @Post("login")
+  @Post('login')
   @HttpCode(200)
   async login(
     @Body({ schema: loginInputSchema }) body: LoginInput,
@@ -49,26 +59,32 @@ export class AuthController {
     const { user, token, expiresAt } = await this.auth.login(body);
     res.cookie(SESSION_COOKIE, token, {
       ...this.cookieOptions(),
-      expires: expiresAt
+      expires: expiresAt,
     });
     return user;
   }
 
-  @Get("me")
+  @Get('me')
   me(@CurrentUser() user: PublicUser): PublicUser {
     return user;
   }
 
-  @Post("logout")
+  @Post('logout')
   @HttpCode(204)
-  async logout(@Req() req: Request, @Res({ passthrough: true }) res: Response): Promise<void> {
+  async logout(
+    @Req() req: Request,
+    @Res({ passthrough: true }) res: Response,
+  ): Promise<void> {
     await this.auth.logout(req.cookies?.[SESSION_COOKIE]);
     res.clearCookie(SESSION_COOKIE, this.cookieOptions());
   }
 
-  @Post("logout-all")
+  @Post('logout-all')
   @HttpCode(204)
-  async logoutAll(@CurrentUser() user: PublicUser, @Res({ passthrough: true }) res: Response): Promise<void> {
+  async logoutAll(
+    @CurrentUser() user: PublicUser,
+    @Res({ passthrough: true }) res: Response,
+  ): Promise<void> {
     await this.auth.logoutAll(user.id);
     res.clearCookie(SESSION_COOKIE, this.cookieOptions());
   }

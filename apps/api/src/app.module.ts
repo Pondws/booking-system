@@ -11,8 +11,11 @@ import { ScheduleModule } from './schedule/schedule.module';
 
 @Module({
   imports: [
-    ConfigModule.forRoot({ isGlobal: true, validate: (env) => envSchema.parse(env) }),
-    ThrottlerModule.forRoot([{ name: "default", ttl: 60_000, limit: 100 }]),
+    ConfigModule.forRoot({
+      isGlobal: true,
+      validate: (env) => envSchema.parse(env),
+    }),
+    ThrottlerModule.forRoot([{ name: 'default', ttl: 60_000, limit: 100 }]),
     PrismaModule,
     HealthModule,
     AuthModule,
@@ -21,4 +24,4 @@ import { ScheduleModule } from './schedule/schedule.module';
     ScheduleModule,
   ],
 })
-export class AppModule { }
+export class AppModule {}

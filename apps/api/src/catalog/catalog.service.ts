@@ -1,22 +1,35 @@
-import { ConflictException, Injectable, NotFoundException } from "@nestjs/common";
+import {
+  ConflictException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import type {
   CreateServiceInput,
   PublicService,
   Service,
   UpdateServiceInput,
-} from "@booking/shared";
-import { Prisma } from "../generated/prisma/client";
-import { PrismaService } from "../prisma/prisma.service";
+} from '@booking/shared';
+import { Prisma } from '../generated/prisma/client';
+import { PrismaService } from '../prisma/prisma.service';
 
 const serviceSelect = {
-  id: true, name: true, durationMin: true, price: true, status: true,
+  id: true,
+  name: true,
+  durationMin: true,
+  price: true,
+  status: true,
 } satisfies Prisma.ServiceSelect;
 type ServiceRow = Prisma.ServiceGetPayload<{ select: typeof serviceSelect }>;
 
 const publicServiceSelect = {
-  id: true, name: true, durationMin: true, price: true,
+  id: true,
+  name: true,
+  durationMin: true,
+  price: true,
 } satisfies Prisma.ServiceSelect;
-type PublicServiceRow = Prisma.ServiceGetPayload<{ select: typeof publicServiceSelect }>;
+type PublicServiceRow = Prisma.ServiceGetPayload<{
+  select: typeof publicServiceSelect;
+}>;
 
 const toService = (r: ServiceRow): Service => ({
   id: r.id,
@@ -37,21 +50,21 @@ const toPublicService = (r: PublicServiceRow): PublicService => ({
 export class CatalogService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async listPublic(slug: string): Promise<PublicService[]> { 
+  async listPublic(slug: string): Promise<PublicService[]> {
     const shop = await this.prisma.shop.findUnique({
       where: { slug },
       select: {
         id: true,
         name: true,
-        timezone: true
-      }
+        timezone: true,
+      },
     });
-    if (!shop) throw new NotFoundException("ไม่พบร้านนี้")
+    if (!shop) throw new NotFoundException('ไม่พบร้านนี้');
 
     const rows = await this.prisma.service.findMany({
-      where: { shopId: shop.id, status: "ACTIVE" },
+      where: { shopId: shop.id, status: 'ACTIVE' },
       select: publicServiceSelect,
-      orderBy: { name: "asc" },
+      orderBy: { name: 'asc' },
     });
     return rows.map(toPublicService);
   }
@@ -60,7 +73,7 @@ export class CatalogService {
     const rows = await this.prisma.service.findMany({
       where: { shopId },
       select: serviceSelect,
-      orderBy: { name: "asc" },
+      orderBy: { name: 'asc' },
     });
     return rows.map(toService);
   }
@@ -78,7 +91,11 @@ export class CatalogService {
     }
   }
 
-  async update(shopId: string, id: string, input: UpdateServiceInput): Promise<Service> {
+  async update(
+    shopId: string,
+    id: string,
+    input: UpdateServiceInput,
+  ): Promise<Service> {
     try {
       return toService(
         await this.prisma.service.update({
@@ -94,8 +111,8 @@ export class CatalogService {
 
   private mapError(e: unknown): unknown {
     if (e instanceof Prisma.PrismaClientKnownRequestError) {
-      if (e.code === "P2002") return new ConflictException("มีบริการชื่อนี้อยู่แล้ว");
-      if (e.code === "P2025") return new NotFoundException();
+      if (e.code === 'P2002') return new ConflictException('มีบริการชื่อนี้อยู่แล้ว');
+      if (e.code === 'P2025') return new NotFoundException();
     }
     return e;
   }

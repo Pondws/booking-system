@@ -27,7 +27,11 @@ export function formatTime(iso: string, tz = DEFAULT_TZ) {
 
 /** 14:00:05 */
 export function formatTimeWithSeconds(iso: string, tz = DEFAULT_TZ) {
-  return fmt(tz, { hour: "2-digit", minute: "2-digit", second: "2-digit" }).format(new Date(iso));
+  return fmt(tz, {
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+  }).format(new Date(iso));
 }
 
 /** ศ. 11 ธ.ค. 2569 */
@@ -42,7 +46,9 @@ export function formatDay(date: string) {
 
 /** "พฤ. 31 ธ.ค. 2569" หรือ "พฤ. 24 ธ.ค. 2569 – ส. 26 ธ.ค. 2569" */
 export function formatDayRange(start: string, end: string) {
-  return start === end ? formatDay(start) : `${formatDay(start)} – ${formatDay(end)}`;
+  return start === end
+    ? formatDay(start)
+    : `${formatDay(start)} – ${formatDay(end)}`;
 }
 
 /** วันนี้ตามเวลาร้าน เช่น "2026-12-22" */

@@ -1,7 +1,7 @@
-import { Injectable } from "@nestjs/common";
-import { PrismaService } from "../prisma/prisma.service";
-import { ShopSettings, UpdateShopSettingInput } from "@booking/shared";
-import { Prisma } from "../generated/prisma/client";
+import { Injectable } from '@nestjs/common';
+import { PrismaService } from '../prisma/prisma.service';
+import { ShopSettings, UpdateShopSettingInput } from '@booking/shared';
+import { Prisma } from '../generated/prisma/client';
 
 const settingSelect = {
   cancelBeforeHours: true,
@@ -11,7 +11,7 @@ const settingSelect = {
 
 @Injectable()
 export class ShopService {
-  constructor(private readonly prisma: PrismaService) { }
+  constructor(private readonly prisma: PrismaService) {}
 
   getSetting(shopId: string): Promise<ShopSettings> {
     return this.prisma.shop.findUniqueOrThrow({
@@ -20,7 +20,10 @@ export class ShopService {
     });
   }
 
-  updateSettings(shopId: string, input: UpdateShopSettingInput): Promise<ShopSettings> {
+  updateSettings(
+    shopId: string,
+    input: UpdateShopSettingInput,
+  ): Promise<ShopSettings> {
     return this.prisma.shop.update({
       where: { id: shopId },
       data: {

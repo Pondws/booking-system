@@ -14,12 +14,7 @@ import {
   SidebarRail,
 } from "@/components/ui/sidebar";
 
-import {
-  CalendarOff,
-  Scissors,
-  SlidersHorizontal,
-  Store
-} from "lucide-react";
+import { CalendarOff, Scissors, SlidersHorizontal, Store } from "lucide-react";
 
 const navShop: NavItem[] = [
   { title: "บริการ", url: "/shop/services", icon: Scissors },
@@ -39,7 +34,9 @@ export function AppSidebar(props: ComponentProps<typeof Sidebar>) {
               </div>
               <div className="grid flex-1 text-left text-sm leading-tight">
                 <span className="truncate font-semibold">หลังร้าน</span>
-                <span className="truncate text-xs text-muted-foreground">ระบบจองคิว</span>
+                <span className="truncate text-xs text-muted-foreground">
+                  ระบบจองคิว
+                </span>
               </div>
             </SidebarMenuButton>
           </SidebarMenuItem>

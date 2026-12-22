@@ -1,30 +1,16 @@
 "use client";
 
-import {
-  CalendarClock,
-  Check,
-  ImageIcon,
-  Scissors,
-} from "lucide-react";
+import { CalendarClock, Check, ImageIcon, Scissors } from "lucide-react";
 import type { PublicService } from "@booking/shared";
 
 import { ErrorState } from "@/components/error-state";
 import { Navbar } from "@/components/navbar";
-import {
-  Button,
-  buttonVariants,
-} from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ApiError } from "@/lib/api-client";
-import {
-  formatBaht,
-  formatDuration,
-} from "@/lib/format";
+import { formatBaht, formatDuration } from "@/lib/format";
 
-import {
-  usePublicServices,
-  useShop,
-} from "./queries";
+import { usePublicServices, useShop } from "./queries";
 
 function isNotFound(error: unknown) {
   return error instanceof ApiError && error.status === 404;
@@ -45,7 +31,9 @@ export function ShopView({ slug }: { slug: string }) {
       {isNotFound(shop.error) ? (
         <div className="flex flex-col items-center gap-2 py-24 text-center">
           <h1 className="text-xl font-semibold">ไม่พบร้านนี้</h1>
-          <p className="text-sm text-muted-foreground">ลิงก์อาจไม่ถูกต้อง หรือร้านปิดให้บริการแล้ว</p>
+          <p className="text-sm text-muted-foreground">
+            ลิงก์อาจไม่ถูกต้อง หรือร้านปิดให้บริการแล้ว
+          </p>
         </div>
       ) : shop.error ? (
         <div className="container py-10">
@@ -62,18 +50,27 @@ export function ShopView({ slug }: { slug: string }) {
               {shop.isPending ? (
                 <Skeleton className="mt-1 h-12 w-64" />
               ) : (
-                <h1 id="shop-name" className="mt-1 text-3xl font-bold tracking-tight sm:text-4xl">
+                <h1
+                  id="shop-name"
+                  className="mt-1 text-3xl font-bold tracking-tight sm:text-4xl"
+                >
                   {shop.data.name}
                 </h1>
               )}
-              <a href="#services" className={buttonVariants({ size: "lg", className: "mt-6" })}>
+              <a
+                href="#services"
+                className={buttonVariants({ size: "lg", className: "mt-6" })}
+              >
                 ดูบริการ
               </a>
             </div>
             <ImagePlaceholder />
           </section>
 
-          <nav aria-label="ในหน้านี้" className="container sticky top-16 z-10 mt-8 border-b bg-background">
+          <nav
+            aria-label="ในหน้านี้"
+            className="container sticky top-16 z-10 mt-8 border-b bg-background"
+          >
             <div className="flex gap-6 overflow-x-auto">
               <a
                 href="#services"
@@ -96,18 +93,25 @@ export function ShopView({ slug }: { slug: string }) {
               aria-labelledby="svc-h"
               className="min-w-0 scroll-mt-32 pt-8 lg:col-span-2"
             >
-              <h2 id="svc-h" className="text-2xl font-bold">บริการ</h2>
+              <h2 id="svc-h" className="text-2xl font-bold">
+                บริการ
+              </h2>
 
               {services.isPending && <ServiceRowsSkeleton />}
 
               {services.error && !isNotFound(services.error) && (
                 <div className="pt-4">
-                  <ErrorState error={services.error} onRetry={() => services.refetch()} />
+                  <ErrorState
+                    error={services.error}
+                    onRetry={() => services.refetch()}
+                  />
                 </div>
               )}
 
               {services.data?.length === 0 && (
-                <p className="py-10 text-center text-muted-foreground">ร้านยังไม่มีบริการที่เปิดให้จอง</p>
+                <p className="py-10 text-center text-muted-foreground">
+                  ร้านยังไม่มีบริการที่เปิดให้จอง
+                </p>
               )}
 
               {!!services.data?.length && (
@@ -117,17 +121,29 @@ export function ShopView({ slug }: { slug: string }) {
                       <ServiceRow key={s.id} service={s} />
                     ))}
                   </div>
-                  <p id="book-soon" className="pt-2 text-sm text-muted-foreground">
+                  <p
+                    id="book-soon"
+                    className="pt-2 text-sm text-muted-foreground"
+                  >
                     การจองออนไลน์จะเปิดเร็วๆ นี้
                   </p>
                 </>
               )}
             </section>
 
-            <aside id="info" aria-labelledby="info-h" className="scroll-mt-32 pt-10 lg:pt-8">
-              <h2 id="info-h" className="text-2xl font-bold">ข้อมูลร้าน</h2>
+            <aside
+              id="info"
+              aria-labelledby="info-h"
+              className="scroll-mt-32 pt-10 lg:pt-8"
+            >
+              <h2 id="info-h" className="text-2xl font-bold">
+                ข้อมูลร้าน
+              </h2>
               <p className="mt-3 flex gap-2">
-                <Check className="mt-0.5 size-4 shrink-0 text-success" aria-hidden="true" />
+                <Check
+                  className="mt-0.5 size-4 shrink-0 text-success"
+                  aria-hidden="true"
+                />
                 ชำระเงินที่ร้าน
               </p>
               {/* F3: ที่ตั้ง + เวลาทำการ */}
@@ -157,7 +173,9 @@ function ServiceRow({ service: s }: { service: PublicService }) {
         <h3 className="text-lg font-semibold leading-snug">{s.name}</h3>
         <p className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm tabular-nums">
           <span className="text-base font-semibold">{formatBaht(s.price)}</span>
-          <span className="text-muted-foreground">{formatDuration(s.durationMin)}</span>
+          <span className="text-muted-foreground">
+            {formatDuration(s.durationMin)}
+          </span>
         </p>
       </div>
       {/* F4: เปลี่ยนเป็นปุ่มเวลาว่าง 3 ช่วง */}

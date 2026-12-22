@@ -1,8 +1,13 @@
-import { ExecutionContext, Injectable, CanActivate, UnauthorizedException } from "@nestjs/common";
-import { Reflector } from "@nestjs/core";
-import { AuthService } from "./auth.service";
-import { AuthedRequest, IS_PUBLIC } from "./decorators";
-import { SESSION_COOKIE } from "./auth.controller";
+import {
+  ExecutionContext,
+  Injectable,
+  CanActivate,
+  UnauthorizedException,
+} from '@nestjs/common';
+import { Reflector } from '@nestjs/core';
+import { AuthService } from './auth.service';
+import { AuthedRequest, IS_PUBLIC } from './decorators';
+import { SESSION_COOKIE } from './auth.controller';
 
 @Injectable()
 export class SessionGuard implements CanActivate {
@@ -12,7 +17,10 @@ export class SessionGuard implements CanActivate {
   ) {}
 
   async canActivate(ctx: ExecutionContext): Promise<boolean> {
-    const isPublic = this.reflector.getAllAndOverride<boolean>(IS_PUBLIC, [ctx.getHandler(), ctx.getClass()]);
+    const isPublic = this.reflector.getAllAndOverride<boolean>(IS_PUBLIC, [
+      ctx.getHandler(),
+      ctx.getClass(),
+    ]);
     if (isPublic) return true;
 
     const req = ctx.switchToHttp().getRequest<AuthedRequest>();

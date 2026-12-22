@@ -21,7 +21,11 @@ export function TextField({ label, error, id, ...inputProps }: TextFieldProps) {
         aria-describedby={error ? errorId : undefined}
         {...inputProps}
       />
-      {error && <p id={errorId} className="text-sm text-destructive">{error}</p>}
+      {error && (
+        <p id={errorId} className="text-sm text-destructive">
+          {error}
+        </p>
+      )}
     </div>
   );
 }

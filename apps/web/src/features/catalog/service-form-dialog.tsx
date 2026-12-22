@@ -7,10 +7,23 @@ import { z } from "zod";
 import { createServiceSchema, type serviceSchema } from "@booking/shared";
 import { TextField } from "@/components/form/text-field";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { ApiError, errorMessage } from "@/lib/api-client";
 import { formatDuration } from "@/lib/format";
 import { useCreateService, useUpdateService } from "./queries";
@@ -19,10 +32,19 @@ type Service = z.output<typeof serviceSchema>;
 type FormIn = z.input<typeof createServiceSchema>;
 type FormOut = z.output<typeof createServiceSchema>;
 
-const DURATIONS = [15, 20, 30, 45, 60, 75, 90, 120, 150, 180, 240, 300, 360, 480];
-const durationItems = DURATIONS.map((m) => ({ value: String(m), label: formatDuration(m) }));
+const DURATIONS = [
+  15, 20, 30, 45, 60, 75, 90, 120, 150, 180, 240, 300, 360, 480,
+];
+const durationItems = DURATIONS.map((m) => ({
+  value: String(m),
+  label: formatDuration(m),
+}));
 
-type Props = { service?: Service; open: boolean; onOpenChange: (open: boolean) => void };
+type Props = {
+  service?: Service;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+};
 
 export function ServiceFormDialog({ service, open, onOpenChange }: Props) {
   const create = useCreateService();
@@ -33,7 +55,12 @@ export function ServiceFormDialog({ service, open, onOpenChange }: Props) {
     mode: "onSubmit",
     reValidateMode: "onChange",
     defaultValues: service
-      ? { name: service.name, durationMin: service.durationMin, price: service.price.replace(/\.00$/, ""), status: service.status }
+      ? {
+          name: service.name,
+          durationMin: service.durationMin,
+          price: service.price.replace(/\.00$/, ""),
+          status: service.status,
+        }
       : { name: "", durationMin: 45, price: "", status: "ACTIVE" },
   });
   const { errors, isSubmitting, dirtyFields } = form.formState;
@@ -42,7 +69,9 @@ export function ServiceFormDialog({ service, open, onOpenChange }: Props) {
     try {
       if (service) {
         const patch = Object.fromEntries(
-          Object.entries(values).filter(([k]) => dirtyFields[k as keyof FormOut]),
+          Object.entries(values).filter(
+            ([k]) => dirtyFields[k as keyof FormOut],
+          ),
         );
         if (Object.keys(patch).length === 0) return onOpenChange(false);
         await update.mutateAsync({ id: service.id, body: patch });
@@ -54,7 +83,11 @@ export function ServiceFormDialog({ service, open, onOpenChange }: Props) {
       onOpenChange(false);
     } catch (err) {
       if (err instanceof ApiError && err.status === 409) {
-        form.setError("name", { message: "มีบริการชื่อนี้อยู่แล้ว" }, { shouldFocus: true });
+        form.setError(
+          "name",
+          { message: "มีบริการชื่อนี้อยู่แล้ว" },
+          { shouldFocus: true },
+        );
       } else {
         form.setError("root", { message: errorMessage(err) });
       }
@@ -67,7 +100,9 @@ export function ServiceFormDialog({ service, open, onOpenChange }: Props) {
         <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
           <DialogHeader>
             <DialogTitle>{service ? "แก้ไขบริการ" : "เพิ่มบริการ"}</DialogTitle>
-            <DialogDescription>ลูกค้าจะเห็นชื่อ ระยะเวลา และราคานี้ตอนจอง</DialogDescription>
+            <DialogDescription>
+              ลูกค้าจะเห็นชื่อ ระยะเวลา และราคานี้ตอนจอง
+            </DialogDescription>
           </DialogHeader>
 
           <TextField
@@ -84,10 +119,20 @@ export function ServiceFormDialog({ service, open, onOpenChange }: Props) {
                 control={form.control}
                 name="durationMin"
                 render={({ field }) => (
-                  <Select items={durationItems} value={String(field.value)} onValueChange={(v) => field.onChange(Number(v))}>
-                    <SelectTrigger id="svc-dur" className="w-full"><SelectValue /></SelectTrigger>
+                  <Select
+                    items={durationItems}
+                    value={String(field.value)}
+                    onValueChange={(v) => field.onChange(Number(v))}
+                  >
+                    <SelectTrigger id="svc-dur" className="w-full">
+                      <SelectValue />
+                    </SelectTrigger>
                     <SelectContent>
-                      {durationItems.map((d) => <SelectItem key={d.value} value={d.value}>{d.label}</SelectItem>)}
+                      {durationItems.map((d) => (
+                        <SelectItem key={d.value} value={d.value}>
+                          {d.label}
+                        </SelectItem>
+                      ))}
                     </SelectContent>
                   </Select>
                 )}
@@ -122,7 +167,12 @@ export function ServiceFormDialog({ service, open, onOpenChange }: Props) {
               control={form.control}
               name="status"
               render={({ field }) => (
-                <RadioGroup aria-labelledby="svc-status" value={field.value} onValueChange={field.onChange} className="grid grid-cols-2 gap-2">
+                <RadioGroup
+                  aria-labelledby="svc-status"
+                  value={field.value}
+                  onValueChange={field.onChange}
+                  className="grid grid-cols-2 gap-2"
+                >
                   <Label className="flex min-h-11 items-center gap-2 rounded-lg border px-3 has-data-checked:border-primary has-data-checked:bg-accent">
                     <RadioGroupItem value="ACTIVE" /> เปิดให้จอง
                   </Label>
@@ -134,11 +184,23 @@ export function ServiceFormDialog({ service, open, onOpenChange }: Props) {
             />
           </div>
 
-          {errors.root && <p role="alert" className="text-sm text-destructive">{errors.root.message}</p>}
+          {errors.root && (
+            <p role="alert" className="text-sm text-destructive">
+              {errors.root.message}
+            </p>
+          )}
 
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>ยกเลิก</Button>
-            <Button type="submit" disabled={isSubmitting}>{isSubmitting ? "กำลังบันทึก…" : "บันทึก"}</Button>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => onOpenChange(false)}
+            >
+              ยกเลิก
+            </Button>
+            <Button type="submit" disabled={isSubmitting}>
+              {isSubmitting ? "กำลังบันทึก…" : "บันทึก"}
+            </Button>
           </DialogFooter>
         </form>
       </DialogContent>

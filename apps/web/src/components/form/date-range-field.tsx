@@ -6,8 +6,17 @@ import { CalendarDays } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Label } from "@/components/ui/label";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { fromDateString, outsideRange, thaiCalendar, toDateString } from "@/lib/date";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import {
+  fromDateString,
+  outsideRange,
+  thaiCalendar,
+  toDateString,
+} from "@/lib/date";
 import { dayCount, formatDay, formatDayRange } from "@/lib/format";
 
 /** "YYYY-MM-DD" ทั้งคู่ หรือ "" = ยังไม่เลือก; วันเดียว = start เท่ากับ end */
@@ -29,7 +38,17 @@ type DateRangeFieldProps = {
  * เลือกช่วงวัน: คลิกครั้งแรก = วันแรก (ไม่คลิกต่อ = วันเดียว), คลิกครั้งที่สอง = วันสุดท้าย แล้วปิดเอง
  * ค่าอยู่ที่ผู้เรียกทั้งหมด (controlled) ฟอร์ม reset แล้วช่องนี้ว่างตาม
  */
-export function DateRangeField({ label, value, onChange, min, max, error, placeholder = "เลือกช่วงวัน", disabled, id }: DateRangeFieldProps) {
+export function DateRangeField({
+  label,
+  value,
+  onChange,
+  min,
+  max,
+  error,
+  placeholder = "เลือกช่วงวัน",
+  disabled,
+  id,
+}: DateRangeFieldProps) {
   const autoId = useId();
   const triggerId = id ?? autoId;
   const errorId = `${triggerId}-error`;
@@ -40,7 +59,10 @@ export function DateRangeField({ label, value, onChange, min, max, error, placeh
   const selected: DateRange | undefined = pending
     ? { from: pending, to: undefined }
     : value.start
-      ? { from: fromDateString(value.start), to: fromDateString(value.end || value.start) }
+      ? {
+          from: fromDateString(value.start),
+          to: fromDateString(value.end || value.start),
+        }
       : undefined;
 
   function onSelect(next: DateRange | undefined) {
@@ -85,7 +107,11 @@ export function DateRangeField({ label, value, onChange, min, max, error, placeh
               variant="outline"
               aria-invalid={!!error}
               aria-describedby={error ? errorId : undefined}
-              className={value.start ? "justify-start" : "justify-start text-muted-foreground"}
+              className={
+                value.start
+                  ? "justify-start"
+                  : "justify-start text-muted-foreground"
+              }
             />
           }
         >
@@ -98,12 +124,18 @@ export function DateRangeField({ label, value, onChange, min, max, error, placeh
             resetOnSelect
             selected={selected}
             onSelect={onSelect}
-            defaultMonth={selected?.from ?? (min ? fromDateString(min) : undefined)}
+            defaultMonth={
+              selected?.from ?? (min ? fromDateString(min) : undefined)
+            }
             disabled={outsideRange(min, max)}
           />
         </PopoverContent>
       </Popover>
-      {error && <p id={errorId} className="text-sm text-destructive">{error}</p>}
+      {error && (
+        <p id={errorId} className="text-sm text-destructive">
+          {error}
+        </p>
+      )}
     </div>
   );
 }

@@ -4,7 +4,7 @@ import {
   type Service,
   type CreateServiceInput,
   type UpdateServiceInput,
-  type ServiceStatus
+  type ServiceStatus,
 } from "@booking/shared";
 import { apiGet, apiPost, apiPatch } from "@/lib/api-client";
 
@@ -27,7 +27,7 @@ export function useShopServices() {
 }
 
 export function useSetServiceStatus() {
-  const qc = useQueryClient()
+  const qc = useQueryClient();
 
   return useMutation({
     mutationFn: ({ id, status }: ServiceStatus) =>
@@ -47,13 +47,14 @@ export function useSetServiceStatus() {
     },
 
     onSettled: () => qc.invalidateQueries({ queryKey: catalogKeys.all }),
-  })
+  });
 }
 
 export function useCreateService() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (body: CreateServiceInput) => apiPost(paths.shopServices, body, serviceSchema),
+    mutationFn: (body: CreateServiceInput) =>
+      apiPost(paths.shopServices, body, serviceSchema),
     onSuccess: () => qc.invalidateQueries({ queryKey: catalogKeys.all }),
   });
 }

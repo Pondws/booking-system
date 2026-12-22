@@ -11,7 +11,9 @@ export default function ShopServicesPage() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="text-2xl font-semibold">บริการ</h1>
-            <p className="text-sm text-muted-foreground">บริการที่มีคิวแล้วลบไม่ได้ ให้ปิดชั่วคราวแทน</p>
+            <p className="text-sm text-muted-foreground">
+              บริการที่มีคิวแล้วลบไม่ได้ ให้ปิดชั่วคราวแทน
+            </p>
           </div>
           <AddServiceButton />
         </div>

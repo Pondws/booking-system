@@ -5,9 +5,16 @@ export const envSchema = z.object({
   DATABASE_URL: z.string().min(1),
   CORS_ORIGINS: z
     .string()
-    .default("http://localhost:3000")
-    .transform((s) => s.split(",").map((x) => x.trim()).filter(Boolean)),
-  NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
+    .default('http://localhost:3000')
+    .transform((s) =>
+      s
+        .split(',')
+        .map((x) => x.trim())
+        .filter(Boolean),
+    ),
+  NODE_ENV: z
+    .enum(['development', 'test', 'production'])
+    .default('development'),
   DEFAULT_SHOP_SLUG: z.string().min(1),
 });
 

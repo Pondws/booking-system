@@ -7,12 +7,13 @@ import { shouldRetry } from "@/lib/api-client";
 
 export function Providers({ children }: { children: ReactNode }) {
   const [client] = useState(
-    () => new QueryClient({
-      defaultOptions: {
-        queries: { retry: shouldRetry, staleTime: 10_000 },
-        mutations: { networkMode: "always" }
-      },
-    }),
+    () =>
+      new QueryClient({
+        defaultOptions: {
+          queries: { retry: shouldRetry, staleTime: 10_000 },
+          mutations: { networkMode: "always" },
+        },
+      }),
   );
 
   return (

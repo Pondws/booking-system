@@ -8,13 +8,20 @@ import { useMe } from "@/features/auth/queries";
 import { Button } from "@/components/ui/button";
 import { errorMessage } from "@/lib/api-client";
 
-export function ShopGate({ allow, children }: { allow: Role[]; children: React.ReactNode }) {
+export function ShopGate({
+  allow,
+  children,
+}: {
+  allow: Role[];
+  children: React.ReactNode;
+}) {
   const { data: me, isPending, error, refetch } = useMe();
   const router = useRouter();
   const pathname = usePathname();
 
   useEffect(() => {
-    if (me === null) router.replace(`/login?next=${encodeURIComponent(pathname)}`);
+    if (me === null)
+      router.replace(`/login?next=${encodeURIComponent(pathname)}`);
   }, [me, pathname, router]);
 
   if (isPending) return <Skeleton className="h-8 w-48" />;
@@ -23,7 +30,9 @@ export function ShopGate({ allow, children }: { allow: Role[]; children: React.R
     return (
       <div role="alert" className="flex flex-col items-start gap-3">
         <p className="text-sm">{errorMessage(error)}</p>
-        <Button variant="outline" onClick={() => refetch()}>ลองอีกครั้ง</Button>
+        <Button variant="outline" onClick={() => refetch()}>
+          ลองอีกครั้ง
+        </Button>
       </div>
     );
   }

@@ -16,7 +16,10 @@ export function fromDateString(s: string): Date {
   return new Date(y, m - 1, d);
 }
 
-const captionFmt = new Intl.DateTimeFormat("th-TH", { month: "long", year: "numeric" });
+const captionFmt = new Intl.DateTimeFormat("th-TH", {
+  month: "long",
+  year: "numeric",
+});
 
 /** ภาษาไทย + หัวปฏิทินเป็น พ.ศ. ใช้กับ <Calendar> ทุกตัวในแอป */
 export const thaiCalendar = {

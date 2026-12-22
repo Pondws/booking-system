@@ -2,7 +2,7 @@ import { z } from "zod";
 
 const intBetween = (min: number, max: number, unit: string) => {
   const error = `ต้องเป็นจำนวนเต็ม ${min}–${max} ${unit}`;
-  return z.int({ error }).min(min, { error}).max(max, { error });
+  return z.int({ error }).min(min, { error }).max(max, { error });
 };
 
 export const shopSettingSchema = z.object({
