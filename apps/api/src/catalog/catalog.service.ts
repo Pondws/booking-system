@@ -37,12 +37,14 @@ function toService(r: ServiceRow): Service {
   };
 }
 
-const toPublicService = (r: PublicServiceRow): PublicService => ({
-  id: r.id,
-  name: r.name,
-  durationMin: r.durationMin,
-  price: r.price.toFixed(2),
-});
+function toPublicService(r: PublicServiceRow): PublicService {
+  return {
+    id: r.id,
+    name: r.name,
+    durationMin: r.durationMin,
+    price: r.price.toFixed(2),
+  };
+}
 
 @Injectable()
 export class CatalogService {
