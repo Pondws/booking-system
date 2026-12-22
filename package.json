@@ -27,6 +27,7 @@
   "packageManager": "pnpm@12.29.0",
   "type": "module",
   "devDependencies": {
+    "prettier": "^3.10.2",
     "turbo": "^2.11.14"
   }
 }
