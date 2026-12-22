@@ -1,16 +1,28 @@
 "use client";
 
-import type { ComponentProps } from "react";
-import { Scissors, Store } from "lucide-react";
-import { NavMain, type NavItem } from "@/components/nav-main";
+import { ComponentProps } from "react";
+import { NavMain, NavItem } from "@/components/nav-main";
 import { NavUser } from "@/components/nav-user";
 import {
-  Sidebar, SidebarContent, SidebarFooter, SidebarHeader,
-  SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarRail,
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarRail,
 } from "@/components/ui/sidebar";
+
+import {
+  Scissors,
+  SlidersHorizontal,
+  Store
+} from "lucide-react";
 
 const navShop: NavItem[] = [
   { title: "บริการ", url: "/shop/services", icon: Scissors },
+  { title: "กติกาการจอง", url: "/shop/settings", icon: SlidersHorizontal },
 ];
 
 export function AppSidebar(props: ComponentProps<typeof Sidebar>) {

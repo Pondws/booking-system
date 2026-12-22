@@ -16,7 +16,7 @@ export const http = axios.create({
 
 function rethrow(err: unknown): never {
   if (isAxiosError(err) && err.response) throw new ApiError(err.response.status, err.response.data)
-  throw err; 
+  throw err;
 }
 
 export async function apiGet<S extends z.ZodType>(path: string, schema: S): Promise<z.output<S>> {
@@ -49,6 +49,18 @@ export async function apiPatch<S extends z.ZodType>(path: string, body: unknown,
   } catch (e) {
     rethrow(e);
   }
+}
+
+export function serverIssues(error: unknown): { path: string; message: string }[] {
+  if (!(error instanceof ApiError) || error.status !== 400) return [];
+  const raw = (error.body as { message?: unknown } | null)?.message;
+  const list = Array.isArray(raw) ? raw : typeof raw === "string" ? [raw] : [];
+  return list
+    .filter((m): m is string => typeof m === "string")
+    .map((m) => {
+      const i = m.indexOf(": ");
+      return i === -1 ? { path: "", message: m } : { path: m.slice(0, i), message: m.slice(i + 2) };
+    });
 }
 
 export function errorMessage(err: unknown): string {

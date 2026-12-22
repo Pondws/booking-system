@@ -38,8 +38,6 @@ export function ServiceFormDialog({ service, open, onOpenChange }: Props) {
   });
   const { errors, isSubmitting, dirtyFields } = form.formState;
 
-  console.log("errors", errors)
-
   const onSubmit = form.handleSubmit(async (values) => {
     try {
       if (service) {
