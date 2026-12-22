@@ -3,6 +3,6 @@ export * from "./auth";
 export * from "./service";
 export * from "./common";
 export * from "./shop";
-export * from "./hours";
+export * from "./business-hour";
 export * from "./holiday";
-export * from "./setting";
+export * from "./shop-settings";

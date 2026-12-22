@@ -3,7 +3,7 @@
 import { TextField } from "@/components/form/text-field";
 import { Button } from "@/components/ui/button";
 import { useShopSettings, useUpdateShopSettings } from "./settings-queries";
-import { ShopSettings, shopSettingSchema, UpdateShopSettingInput } from "@booking/shared";
+import { ShopSettings, shopSettingsSchema, UpdateShopSettingsInput } from "@booking/shared";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ErrorState } from "@/components/error-state";
@@ -47,14 +47,14 @@ export function SettingsSection() {
 function SettingsForm({ initial }: { initial: ShopSettings }) {
   const update = useUpdateShopSettings();
   const form = useForm({
-    resolver: zodResolver(shopSettingSchema),
+    resolver: zodResolver(shopSettingsSchema),
     defaultValues: initial,
   });
 
   const { errors, isSubmitting, isDirty, dirtyFields } = form.formState;
 
   const onSubmit = form.handleSubmit(async (values) => {
-    const patch: UpdateShopSettingInput = Object.fromEntries(
+    const patch: UpdateShopSettingsInput = Object.fromEntries(
       FIELDS.filter((f) => dirtyFields[f.name]).map((f) => [f.name, values[f.name]]),
     );
     try {

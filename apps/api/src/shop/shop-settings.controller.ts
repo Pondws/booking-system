@@ -5,7 +5,7 @@ import {
   updateShopSettingsSchema,
   type PublicUser,
   type ShopSettings,
-  type UpdateShopSettingInput,
+  type UpdateShopSettingsInput,
 } from "@booking/shared";
 import { shopIdOf } from "../common/shop-id-of";
 
@@ -22,7 +22,7 @@ export class ShopSettingsController {
   @Patch()
   update(
     @CurrentUser() user: PublicUser,
-    @Body({ schema: updateShopSettingsSchema }) body: UpdateShopSettingInput,
+    @Body({ schema: updateShopSettingsSchema }) body: UpdateShopSettingsInput,
   ): Promise<ShopSettings> {
     return this.shop.updateSettings(shopIdOf(user), body);
   }

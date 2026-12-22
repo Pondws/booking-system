@@ -5,15 +5,15 @@ const intBetween = (min: number, max: number, unit: string) => {
   return z.int({ error }).min(min, { error }).max(max, { error });
 };
 
-export const shopSettingSchema = z.object({
+export const shopSettingsSchema = z.object({
   cancelBeforeHours: intBetween(0, 168, "ชั่วโมง"),
   remindBeforeHours: intBetween(0, 168, "ชั่วโมง"),
   bookAheadDays: intBetween(1, 365, "วัน"),
 });
 
-export const updateShopSettingsSchema = shopSettingSchema
+export const updateShopSettingsSchema = shopSettingsSchema
   .partial()
   .refine((v) => Object.keys(v).length > 0, "ต้องแก้อย่างน้อย 1 ค่า");
 
-export type ShopSettings = z.infer<typeof shopSettingSchema>;
-export type UpdateShopSettingInput = z.infer<typeof updateShopSettingsSchema>;
+export type ShopSettings = z.infer<typeof shopSettingsSchema>;
+export type UpdateShopSettingsInput = z.infer<typeof updateShopSettingsSchema>;
