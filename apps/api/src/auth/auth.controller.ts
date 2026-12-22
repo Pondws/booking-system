@@ -1,7 +1,7 @@
 import { Body, Controller, Get, HttpCode, Post, Req, Res } from "@nestjs/common";
 import {
-  loginInputSchema,
-  registerInputSchema,
+  loginSchema,
+  registerSchema,
   type PublicUser,
   type RegisterInput,
   type LoginInput,
@@ -34,7 +34,7 @@ export class AuthController {
   @Public()
   @Throttle(AUTH_LIMIT)
   @Post("register")
-  register(@Body({ schema: registerInputSchema }) body: RegisterInput): Promise<PublicUser> {
+  register(@Body({ schema: registerSchema }) body: RegisterInput): Promise<PublicUser> {
     return this.auth.register(body);
   }
 
@@ -43,7 +43,7 @@ export class AuthController {
   @Post("login")
   @HttpCode(200)
   async login(
-    @Body({ schema: loginInputSchema }) body: LoginInput,
+    @Body({ schema: loginSchema }) body: LoginInput,
     @Res({ passthrough: true }) res: Response,
   ): Promise<PublicUser> {
     const { user, token, expiresAt } = await this.auth.login(body);

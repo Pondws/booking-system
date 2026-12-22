@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import { PrismaService } from "../prisma/prisma.service";
-import { ShopSettings, UpdateShopSettingInput } from "@booking/shared";
+import { ShopSettings, UpdateShopSettingsInput } from "@booking/shared";
 import { Prisma } from "../generated/prisma/client";
 
 const settingSelect = {
@@ -20,7 +20,7 @@ export class ShopService {
     });
   }
 
-  updateSettings(shopId: string, input: UpdateShopSettingInput): Promise<ShopSettings> {
+  updateSettings(shopId: string, input: UpdateShopSettingsInput): Promise<ShopSettings> {
     return this.prisma.shop.update({
       where: { id: shopId },
       data: {
