@@ -23,7 +23,7 @@ export function RegisterForm() {
     defaultValues: { name: "", email: "", password: "" },
   });
 
-  const onSubmit = handleSubmit((data) =>
+  const handleRegister = handleSubmit((data) =>
     registerUser.mutate(data, { onSuccess: () => router.replace("/") }),
   );
 
@@ -33,7 +33,7 @@ export function RegisterForm() {
         <CardTitle>สมัครสมาชิก</CardTitle>
       </CardHeader>
       <CardContent>
-        <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
+        <form onSubmit={handleRegister} noValidate className="flex flex-col gap-4">
           <TextField
             label="ชื่อ"
             autoComplete="name"

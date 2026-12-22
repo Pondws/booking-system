@@ -18,10 +18,10 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { ApiError, errorMessage } from "@/lib/api-client";
 import { dayCount, formatDayRange, todayIn } from "@/lib/format";
-import { useDeleteHoliday, useHolidays } from "./queries";
+import { useDeleteHoliday, useShopHolidays } from "./queries";
 
 export function HolidayList() {
-  const { data, error, isPending, refetch } = useHolidays();
+  const { data, error, isPending, refetch } = useShopHolidays();
   const [deleting, setDeleting] = useState<Holiday | null>(null);
   const today = todayIn();
 
@@ -73,7 +73,7 @@ function DeleteHolidayDialog({
 }) {
   const del = useDeleteHoliday();
 
-  async function onConfirm() {
+  async function handleConfirm() {
     if (!holiday) return;
     try {
       await del.mutateAsync(holiday.id);
@@ -103,7 +103,7 @@ function DeleteHolidayDialog({
           <Button variant="outline" onClick={onClose}>
             ยกเลิก
           </Button>
-          <Button variant="destructive" onClick={onConfirm} disabled={del.isPending}>
+          <Button variant="destructive" onClick={handleConfirm} disabled={del.isPending}>
             {del.isPending ? "กำลังลบ…" : "ลบวันหยุด"}
           </Button>
         </DialogFooter>

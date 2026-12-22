@@ -63,7 +63,7 @@ export function ServiceFormDialog({ service, open, onOpenChange }: Props) {
   });
   const { errors, isSubmitting, dirtyFields } = form.formState;
 
-  const onSubmit = form.handleSubmit(async (values) => {
+  const handleSave = form.handleSubmit(async (values) => {
     try {
       if (service) {
         const patch = Object.fromEntries(
@@ -89,7 +89,7 @@ export function ServiceFormDialog({ service, open, onOpenChange }: Props) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
-        <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
+        <form onSubmit={handleSave} noValidate className="flex flex-col gap-5">
           <DialogHeader>
             <DialogTitle>{service ? "แก้ไขบริการ" : "เพิ่มบริการ"}</DialogTitle>
             <DialogDescription>ลูกค้าจะเห็นชื่อ ระยะเวลา และราคานี้ตอนจอง</DialogDescription>

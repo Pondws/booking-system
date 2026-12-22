@@ -56,7 +56,7 @@ export function DateRangeField({
         }
       : undefined;
 
-  function onSelect(next: DateRange | undefined) {
+  function handleSelect(next: DateRange | undefined) {
     if (!next?.from) {
       setPending(null);
       onChange({ start: "", end: "" });
@@ -110,7 +110,7 @@ export function DateRangeField({
             mode="range"
             resetOnSelect
             selected={selected}
-            onSelect={onSelect}
+            onSelect={handleSelect}
             defaultMonth={selected?.from ?? (min ? fromDateString(min) : undefined)}
             disabled={outsideRange(min, max)}
           />

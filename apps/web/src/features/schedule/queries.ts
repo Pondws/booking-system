@@ -12,7 +12,7 @@ export const scheduleKeys = {
   holidays: () => [...scheduleKeys.all, "holiday"] as const,
 };
 
-export function useHolidays() {
+export function useShopHolidays() {
   return useQuery({
     queryKey: scheduleKeys.holidays(),
     queryFn: () => apiGet(paths.holidays, holidaySchema.array()),

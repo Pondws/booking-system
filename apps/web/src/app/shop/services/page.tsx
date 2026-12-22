@@ -1,5 +1,5 @@
 import { ShopGate } from "@/features/shop/shop-gate";
-import { ShopServicesTable } from "@/features/catalog/shop-services-table";
+import { ServiceTable } from "@/features/catalog/shop-services-table";
 import { AddServiceButton } from "@/features/catalog/service-dialog-button";
 
 export const instant = false;
@@ -16,7 +16,7 @@ export default function ShopServicesPage() {
           <AddServiceButton />
         </div>
 
-        <ShopServicesTable />
+        <ServiceTable />
       </div>
     </ShopGate>
   );

@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 
-import { ShopRoute } from "@/features/storefront/shop-route";
-import { ShopSkeleton } from "@/features/storefront/shop-view";
+import { ShopRoute } from "@/features/shop/shop-route";
+import { ShopSkeleton } from "@/features/shop/shop-view";
 
 export default function ShopPage() {
   return (

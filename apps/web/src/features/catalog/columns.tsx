@@ -10,7 +10,7 @@ import { EditServiceButton } from "./service-dialog-button";
 
 type Service = z.output<typeof serviceSchema>;
 
-export const shopServiceColumns: ColumnDef<DataTableFeatures, Service>[] = [
+export const serviceColumns: ColumnDef<DataTableFeatures, Service>[] = [
   {
     accessorKey: "name",
     header: "ชื่อบริการ",

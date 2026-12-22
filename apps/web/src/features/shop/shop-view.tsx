@@ -10,14 +10,15 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { ApiError } from "@/lib/api-client";
 import { formatBaht, formatDuration } from "@/lib/format";
 
-import { usePublicServices, useShop } from "./queries";
+import { usePublicShop } from "./queries";
+import { usePublicServices } from "../catalog/queries";
 
 function isNotFound(error: unknown) {
   return error instanceof ApiError && error.status === 404;
 }
 
 export function ShopView({ slug }: { slug: string }) {
-  const shop = useShop(slug);
+  const shop = usePublicShop(slug);
   const services = usePublicServices(slug);
 
   return (

@@ -24,7 +24,7 @@ export function LoginForm() {
     defaultValues: { email: "", password: "" },
   });
 
-  const onSubmit = handleSubmit((data) =>
+  const handleLogin = handleSubmit((data) =>
     login.mutate(data, {
       onSuccess: () => router.replace(safeNext(params.get("next"))),
     }),
@@ -36,7 +36,7 @@ export function LoginForm() {
         <CardTitle>เข้าสู่ระบบ</CardTitle>
       </CardHeader>
       <CardContent>
-        <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
+        <form onSubmit={handleLogin} noValidate className="flex flex-col gap-4">
           <div className="flex flex-col gap-2">
             <TextField
               label="อีเมล"
