@@ -12,11 +12,11 @@ import { shopIdOf } from "../common/shop-id-of";
 @Roles("OWNER")
 @Controller("shop/settings")
 export class ShopSettingsController {
-  constructor(private readonly shop: ShopService) { }
+  constructor(private readonly shop: ShopService) {}
 
   @Get()
   get(@CurrentUser() user: PublicUser): Promise<ShopSettings> {
-    return this.shop.getSetting(shopIdOf(user))
+    return this.shop.getSetting(shopIdOf(user));
   }
 
   @Patch()

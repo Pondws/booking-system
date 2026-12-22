@@ -5,7 +5,9 @@ import { IS_PUBLIC, ROLES } from "./decorators";
 
 function setup(meta: Record<string, unknown>, user?: { role: string }) {
   const reflector = new Reflector();
-  jest.spyOn(reflector, "getAllAndOverride").mockImplementation((key: unknown) => meta[key as string]);
+  jest
+    .spyOn(reflector, "getAllAndOverride")
+    .mockImplementation((key: unknown) => meta[key as string]);
   const ctx = {
     getHandler: () => () => undefined,
     getClass: () => class {},
@@ -22,7 +24,9 @@ describe("RolesGuard", () => {
     expect(setup({ [ROLES]: ["STAFF", "OWNER"] }, { role: "STAFF" })()).toBe(true);
   });
   it("role ไม่ตรง → 403", () => {
-    expect(setup({ [ROLES]: ["STAFF", "OWNER"] }, { role: "CUSTOMER" })).toThrow(ForbiddenException);
+    expect(setup({ [ROLES]: ["STAFF", "OWNER"] }, { role: "CUSTOMER" })).toThrow(
+      ForbiddenException,
+    );
   });
   it("ต้องการ role แต่ไม่มี user (ลำดับ guard ผิด) → 403 ไม่ใช่ผ่าน", () => {
     expect(setup({ [ROLES]: ["OWNER"] }, undefined)).toThrow(ForbiddenException);

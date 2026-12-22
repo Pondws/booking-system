@@ -55,13 +55,24 @@ describe("HolidayService", () => {
   it("create: หยุดวันนี้ได้ และตอบวันที่เป็น YYYY-MM-DD", async () => {
     prisma.holiday.create.mockImplementation(({ data }) => Promise.resolve({ id: "h1", ...data }));
     await expect(
-      service.create("shop-1", { startDate: "2026-12-20", endDate: "2026-12-20", note: "" }),
-    ).resolves.toMatchObject({ startDate: "2026-12-20", endDate: "2026-12-20", note: null });
+      service.create("shop-1", {
+        startDate: "2026-12-20",
+        endDate: "2026-12-20",
+        note: "",
+      }),
+    ).resolves.toMatchObject({
+      startDate: "2026-12-20",
+      endDate: "2026-12-20",
+      note: null,
+    });
   });
 
   it("create: ผ่านไปแล้ว → 400 และไม่บันทึก", async () => {
     await expect(
-      service.create("shop-1", { startDate: "2026-12-18", endDate: "2026-12-19" }),
+      service.create("shop-1", {
+        startDate: "2026-12-18",
+        endDate: "2026-12-19",
+      }),
     ).rejects.toBeInstanceOf(BadRequestException);
     expect(prisma.holiday.create).not.toHaveBeenCalled();
   });
@@ -89,14 +100,23 @@ describe("updateShopSettingsSchema", () => {
   });
 
   it("🛡️ ตัด field ที่ไม่รู้จักทิ้ง", () => {
-    expect(updateShopSettingsSchema.parse({ bookAheadDays: 60, slug: "hacked" })).toEqual({ bookAheadDays: 60 });
+    expect(updateShopSettingsSchema.parse({ bookAheadDays: 60, slug: "hacked" })).toEqual({
+      bookAheadDays: 60,
+    });
   });
 
   it("🛡️ updateSettings ส่งให้ Prisma แค่ 3 field ของร้านตัวเอง", async () => {
     const prisma = { shop: { update: jest.fn().mockResolvedValue({}) } };
-    await new ShopService(prisma as never).updateSettings("shop-1", { bookAheadDays: 60, slug: "x" } as never);
+    await new ShopService(prisma as never).updateSettings("shop-1", {
+      bookAheadDays: 60,
+      slug: "x",
+    } as never);
     const { where, data } = prisma.shop.update.mock.calls[0][0];
     expect(where).toEqual({ id: "shop-1" });
-    expect(Object.keys(data).sort()).toEqual(["bookAheadDays", "cancelBeforeHours", "remindBeforeHours"]);
+    expect(Object.keys(data).sort()).toEqual([
+      "bookAheadDays",
+      "cancelBeforeHours",
+      "remindBeforeHours",
+    ]);
   });
 });

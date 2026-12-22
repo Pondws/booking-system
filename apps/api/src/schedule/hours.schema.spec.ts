@@ -1,6 +1,10 @@
 import { putHoursSchema } from "@booking/shared";
 
-const h = (weekday: number, openMin: number, closeMin: number) => ({ weekday, openMin, closeMin });
+const h = (weekday: number, openMin: number, closeMin: number) => ({
+  weekday,
+  openMin,
+  closeMin,
+});
 const parse = (hours: unknown[]) => putHoursSchema.safeParse({ hours });
 
 describe("putHoursSchema", () => {
@@ -45,7 +49,10 @@ describe("putHoursSchema", () => {
     it("ช่วงทับกัน → error ที่ช่วงหลัง", () => {
       const r = parse([h(1, 600, 720), h(1, 700, 800)]);
       expect(r.success).toBe(false);
-      expect(r.error?.issues[0]).toMatchObject({ message: "ช่วงเวลาทับกัน", path: ["hours", 1, "openMin"] });
+      expect(r.error?.issues[0]).toMatchObject({
+        message: "ช่วงเวลาทับกัน",
+        path: ["hours", 1, "openMin"],
+      });
     });
 
     it("ทับกันคนละวันไม่นับ", () => {
@@ -58,7 +65,10 @@ describe("putHoursSchema", () => {
     });
 
     it("ตัด shopId ที่แนบมาใน body ทิ้ง", () => {
-      const r = putHoursSchema.safeParse({ hours: [{ ...h(1, 600, 700), shopId: "x" }], shopId: "x" });
+      const r = putHoursSchema.safeParse({
+        hours: [{ ...h(1, 600, 700), shopId: "x" }],
+        shopId: "x",
+      });
       expect(r.data).toEqual({ hours: [h(1, 600, 700)] });
     });
 

@@ -54,7 +54,11 @@ const hoursListSchema = z
         const prev = sameDay[i - 1];
         const cur = sameDay[i];
         if (cur.openMin < prev.closeMin) {
-          ctx.addIssue({ code: "custom", message: "ช่วงเวลาทับกัน", path: [cur.index, "openMin"] });
+          ctx.addIssue({
+            code: "custom",
+            message: "ช่วงเวลาทับกัน",
+            path: [cur.index, "openMin"],
+          });
         } else if (cur.openMin > prev.closeMin) {
           rangesAfterMerge++;
         }

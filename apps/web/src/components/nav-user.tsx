@@ -12,10 +12,19 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar } from "@/components/ui/sidebar";
+import {
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  useSidebar,
+} from "@/components/ui/sidebar";
 import { useLogout, useMe } from "@/features/auth/queries";
 
-const roleLabel = { OWNER: "เจ้าของร้าน", STAFF: "พนักงาน", CUSTOMER: "ลูกค้า" } as const;
+const roleLabel = {
+  OWNER: "เจ้าของร้าน",
+  STAFF: "พนักงาน",
+  CUSTOMER: "ลูกค้า",
+} as const;
 
 export function NavUser() {
   const { data: me } = useMe();
@@ -43,7 +52,9 @@ export function NavUser() {
     <SidebarMenu>
       <SidebarMenuItem>
         <DropdownMenu>
-          <DropdownMenuTrigger render={<SidebarMenuButton size="lg" className="data-popup-open:bg-sidebar-accent" />}>
+          <DropdownMenuTrigger
+            render={<SidebarMenuButton size="lg" className="data-popup-open:bg-sidebar-accent" />}
+          >
             {userBlock}
             <ChevronsUpDown className="ml-auto size-4" />
           </DropdownMenuTrigger>
@@ -54,12 +65,18 @@ export function NavUser() {
             sideOffset={4}
           >
             <DropdownMenuGroup>
-              <DropdownMenuLabel className="flex items-center gap-2 font-normal">{userBlock}</DropdownMenuLabel>
+              <DropdownMenuLabel className="flex items-center gap-2 font-normal">
+                {userBlock}
+              </DropdownMenuLabel>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuItem
               disabled={logout.isPending}
-              onClick={() => logout.mutate(undefined, { onSettled: () => router.replace("/login") })}
+              onClick={() =>
+                logout.mutate(undefined, {
+                  onSettled: () => router.replace("/login"),
+                })
+              }
             >
               <LogOut />
               ออกจากระบบ

@@ -15,7 +15,10 @@ import { useSetServiceStatus } from "./queries";
 import { cn } from "@/lib/utils";
 
 type Status = "ACTIVE" | "INACTIVE";
-const LABEL: Record<Status, string> = { ACTIVE: "เปิดให้จอง", INACTIVE: "ปิดชั่วคราว" };
+const LABEL: Record<Status, string> = {
+  ACTIVE: "เปิดให้จอง",
+  INACTIVE: "ปิดชั่วคราว",
+};
 
 type Props = { id: string; name: string; status: Status };
 

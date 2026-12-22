@@ -23,7 +23,9 @@ export function ShopGate({ allow, children }: { allow: Role[]; children: React.R
     return (
       <div role="alert" className="flex flex-col items-start gap-3">
         <p className="text-sm">{errorMessage(error)}</p>
-        <Button variant="outline" onClick={() => refetch()}>ลองอีกครั้ง</Button>
+        <Button variant="outline" onClick={() => refetch()}>
+          ลองอีกครั้ง
+        </Button>
       </div>
     );
   }

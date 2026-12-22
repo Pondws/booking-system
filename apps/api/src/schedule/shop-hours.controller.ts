@@ -7,7 +7,7 @@ import { shopIdOf } from "../common/shop-id-of";
 @Roles("OWNER")
 @Controller("shop/hours")
 export class ShopHoursController {
-  constructor(private readonly schedule: ScheduleService) { }
+  constructor(private readonly schedule: ScheduleService) {}
 
   @Get()
   async get(@CurrentUser() user: PublicUser) {
@@ -15,9 +15,7 @@ export class ShopHoursController {
   }
 
   @Put()
-  async put(
-    @CurrentUser() user: PublicUser,
-    @Body({ schema: putHoursSchema }) body: PutHours) {
-    return { hours: await this.schedule.putHours(shopIdOf(user), body.hours) }
+  async put(@CurrentUser() user: PublicUser, @Body({ schema: putHoursSchema }) body: PutHours) {
+    return { hours: await this.schedule.putHours(shopIdOf(user), body.hours) };
   }
 }

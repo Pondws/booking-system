@@ -14,12 +14,7 @@ import {
   SidebarRail,
 } from "@/components/ui/sidebar";
 
-import {
-  CalendarOff,
-  Scissors,
-  SlidersHorizontal,
-  Store
-} from "lucide-react";
+import { CalendarOff, Scissors, SlidersHorizontal, Store } from "lucide-react";
 
 const navShop: NavItem[] = [
   { title: "บริการ", url: "/shop/services", icon: Scissors },

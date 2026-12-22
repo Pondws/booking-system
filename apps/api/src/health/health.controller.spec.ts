@@ -18,7 +18,10 @@ describe("HealthController", () => {
 
   it("ตอบ ok เมื่อ DB ตอบ", async () => {
     prisma.$queryRaw.mockResolvedValue([{ "?column?": 1 }]);
-    await expect(controller.check()).resolves.toMatchObject({ status: "ok", db: "up" });
+    await expect(controller.check()).resolves.toMatchObject({
+      status: "ok",
+      db: "up",
+    });
   });
 
   it("โยน 503 เมื่อ DB ล่ม", async () => {

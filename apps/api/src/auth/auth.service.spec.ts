@@ -16,8 +16,8 @@ describe("AuthService.register", () => {
         {
           provide: PrismaService,
           useValue: prisma,
-        }
-      ]
+        },
+      ],
     }).compile();
     service = moduleRef.get(AuthService);
   });
@@ -25,15 +25,15 @@ describe("AuthService.register", () => {
   const input = {
     email: "test@example.com",
     name: "Tester",
-    password: "correct horse"
+    password: "correct horse",
   };
 
   it("อีเมลซ้ำ (P2002) -> 409", async () => {
     prisma.user.create.mockRejectedValue(
       new Prisma.PrismaClientKnownRequestError("Unique contraint failed", {
         code: "P2002",
-        clientVersion: "test"
-      })
+        clientVersion: "test",
+      }),
     );
     await expect(service.register(input)).rejects.toBeInstanceOf(ConflictException);
   });
@@ -58,7 +58,7 @@ describe("AuthService.register", () => {
     expect(data.passwordHash).toMatch(/^scrypt\$/);
     expect(select).not.toHaveProperty("passwordHash");
   });
-})
+});
 
 describe("AuthService.logoutAll", () => {
   const prisma = { session: { deleteMany: jest.fn() } };
@@ -68,7 +68,9 @@ describe("AuthService.logoutAll", () => {
 
   it("ลบเฉพาะ session ของ userId นี้", async () => {
     await service.logoutAll("u1");
-    expect(prisma.session.deleteMany).toHaveBeenCalledWith({ where: { userId: "u1" } });
+    expect(prisma.session.deleteMany).toHaveBeenCalledWith({
+      where: { userId: "u1" },
+    });
   });
 
   it("userId ว่าง/undefined → ไม่ลบอะไรเลย", async () => {

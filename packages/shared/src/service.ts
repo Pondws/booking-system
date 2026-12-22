@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { moneySchema, statusSchema } from './common';
+import { z } from "zod";
+import { moneySchema, statusSchema } from "./common";
 
 const serviceFields = {
   name: z
@@ -24,7 +24,7 @@ export const serviceSchema = z.object({
   status: statusSchema,
 });
 
-export const publicServiceSchema = serviceSchema.omit({ status: true })
+export const publicServiceSchema = serviceSchema.omit({ status: true });
 
 export const createServiceSchema = z.object({
   ...serviceFields,
@@ -39,7 +39,7 @@ export const updateServiceSchema = z
 export const serviceStatusSchema = z.object({
   id: z.uuid(),
   status: statusSchema,
-})
+});
 
 export type Service = z.infer<typeof serviceSchema>;
 export type PublicService = z.infer<typeof publicServiceSchema>;

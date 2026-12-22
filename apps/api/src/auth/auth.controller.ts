@@ -1,31 +1,31 @@
-import { Body, Controller, Get, HttpCode, Post, Req, Res } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, Post, Req, Res } from "@nestjs/common";
 import {
   loginInputSchema,
   registerInputSchema,
   type PublicUser,
   type RegisterInput,
   type LoginInput,
-} from '@booking/shared';
-import type { Request, Response } from 'express';
-import { AuthService } from './auth.service';
-import { Env } from '../config/env.schema';
-import { ConfigService } from '@nestjs/config';
-import { CurrentUser, Public } from './decorators';
-import { Throttle } from '@nestjs/throttler';
+} from "@booking/shared";
+import type { Request, Response } from "express";
+import { AuthService } from "./auth.service";
+import { Env } from "../config/env.schema";
+import { ConfigService } from "@nestjs/config";
+import { CurrentUser, Public } from "./decorators";
+import { Throttle } from "@nestjs/throttler";
 
 export const SESSION_COOKIE = "sid";
-const AUTH_LIMIT = { default: { limit: 5, ttl: 60_000 } }
-@Controller('auth')
+const AUTH_LIMIT = { default: { limit: 5, ttl: 60_000 } };
+@Controller("auth")
 export class AuthController {
   constructor(
     private readonly auth: AuthService,
     private readonly config: ConfigService<Env, true>,
-  ) { }
+  ) {}
 
   private cookieOptions() {
     return {
       httpOnly: true,
-      secure: this.config.get("NODE_ENV", { infer: true }) === 'production',
+      secure: this.config.get("NODE_ENV", { infer: true }) === "production",
       sameSite: "lax" as const,
       path: "/",
     };
@@ -49,7 +49,7 @@ export class AuthController {
     const { user, token, expiresAt } = await this.auth.login(body);
     res.cookie(SESSION_COOKIE, token, {
       ...this.cookieOptions(),
-      expires: expiresAt
+      expires: expiresAt,
     });
     return user;
   }
@@ -68,7 +68,10 @@ export class AuthController {
 
   @Post("logout-all")
   @HttpCode(204)
-  async logoutAll(@CurrentUser() user: PublicUser, @Res({ passthrough: true }) res: Response): Promise<void> {
+  async logoutAll(
+    @CurrentUser() user: PublicUser,
+    @Res({ passthrough: true }) res: Response,
+  ): Promise<void> {
     await this.auth.logoutAll(user.id);
     res.clearCookie(SESSION_COOKIE, this.cookieOptions());
   }

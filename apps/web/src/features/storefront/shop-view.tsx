@@ -1,30 +1,16 @@
 "use client";
 
-import {
-  CalendarClock,
-  Check,
-  ImageIcon,
-  Scissors,
-} from "lucide-react";
+import { CalendarClock, Check, ImageIcon, Scissors } from "lucide-react";
 import type { PublicService } from "@booking/shared";
 
 import { ErrorState } from "@/components/error-state";
 import { Navbar } from "@/components/navbar";
-import {
-  Button,
-  buttonVariants,
-} from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ApiError } from "@/lib/api-client";
-import {
-  formatBaht,
-  formatDuration,
-} from "@/lib/format";
+import { formatBaht, formatDuration } from "@/lib/format";
 
-import {
-  usePublicServices,
-  useShop,
-} from "./queries";
+import { usePublicServices, useShop } from "./queries";
 
 function isNotFound(error: unknown) {
   return error instanceof ApiError && error.status === 404;
@@ -73,7 +59,10 @@ export function ShopView({ slug }: { slug: string }) {
             <ImagePlaceholder />
           </section>
 
-          <nav aria-label="ในหน้านี้" className="container sticky top-16 z-10 mt-8 border-b bg-background">
+          <nav
+            aria-label="ในหน้านี้"
+            className="container sticky top-16 z-10 mt-8 border-b bg-background"
+          >
             <div className="flex gap-6 overflow-x-auto">
               <a
                 href="#services"
@@ -96,7 +85,9 @@ export function ShopView({ slug }: { slug: string }) {
               aria-labelledby="svc-h"
               className="min-w-0 scroll-mt-32 pt-8 lg:col-span-2"
             >
-              <h2 id="svc-h" className="text-2xl font-bold">บริการ</h2>
+              <h2 id="svc-h" className="text-2xl font-bold">
+                บริการ
+              </h2>
 
               {services.isPending && <ServiceRowsSkeleton />}
 
@@ -125,7 +116,9 @@ export function ShopView({ slug }: { slug: string }) {
             </section>
 
             <aside id="info" aria-labelledby="info-h" className="scroll-mt-32 pt-10 lg:pt-8">
-              <h2 id="info-h" className="text-2xl font-bold">ข้อมูลร้าน</h2>
+              <h2 id="info-h" className="text-2xl font-bold">
+                ข้อมูลร้าน
+              </h2>
               <p className="mt-3 flex gap-2">
                 <Check className="mt-0.5 size-4 shrink-0 text-success" aria-hidden="true" />
                 ชำระเงินที่ร้าน
@@ -161,13 +154,7 @@ function ServiceRow({ service: s }: { service: PublicService }) {
         </p>
       </div>
       {/* F4: เปลี่ยนเป็นปุ่มเวลาว่าง 3 ช่วง */}
-      <Button
-        variant="outline"
-        size="lg"
-        disabled
-        aria-describedby="book-soon"
-        className="w-full"
-      >
+      <Button variant="outline" size="lg" disabled aria-describedby="book-soon" className="w-full">
         <CalendarClock aria-hidden="true" />
         ดูเวลาว่าง
       </Button>

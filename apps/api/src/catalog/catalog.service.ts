@@ -9,14 +9,23 @@ import { Prisma } from "../generated/prisma/client";
 import { PrismaService } from "../prisma/prisma.service";
 
 const serviceSelect = {
-  id: true, name: true, durationMin: true, price: true, status: true,
+  id: true,
+  name: true,
+  durationMin: true,
+  price: true,
+  status: true,
 } satisfies Prisma.ServiceSelect;
 type ServiceRow = Prisma.ServiceGetPayload<{ select: typeof serviceSelect }>;
 
 const publicServiceSelect = {
-  id: true, name: true, durationMin: true, price: true,
+  id: true,
+  name: true,
+  durationMin: true,
+  price: true,
 } satisfies Prisma.ServiceSelect;
-type PublicServiceRow = Prisma.ServiceGetPayload<{ select: typeof publicServiceSelect }>;
+type PublicServiceRow = Prisma.ServiceGetPayload<{
+  select: typeof publicServiceSelect;
+}>;
 
 const toService = (r: ServiceRow): Service => ({
   id: r.id,
@@ -37,16 +46,16 @@ const toPublicService = (r: PublicServiceRow): PublicService => ({
 export class CatalogService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async listPublic(slug: string): Promise<PublicService[]> { 
+  async listPublic(slug: string): Promise<PublicService[]> {
     const shop = await this.prisma.shop.findUnique({
       where: { slug },
       select: {
         id: true,
         name: true,
-        timezone: true
-      }
+        timezone: true,
+      },
     });
-    if (!shop) throw new NotFoundException("ไม่พบร้านนี้")
+    if (!shop) throw new NotFoundException("ไม่พบร้านนี้");
 
     const rows = await this.prisma.service.findMany({
       where: { shopId: shop.id, status: "ACTIVE" },

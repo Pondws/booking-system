@@ -1,7 +1,7 @@
 import { Controller, Param, Get, NotFoundException } from "@nestjs/common";
 import { PrismaService } from "../prisma/prisma.service";
 import { Public } from "../auth/decorators";
-import { shopSlugSchema, PublicShop } from "@booking/shared"
+import { shopSlugSchema, PublicShop } from "@booking/shared";
 
 @Controller("shops")
 export class PublicShopController {
@@ -15,8 +15,8 @@ export class PublicShopController {
       select: {
         slug: true,
         name: true,
-        timezone: true
-      }
+        timezone: true,
+      },
     });
     if (!shop) throw new NotFoundException("ไม่พบร้านนี้");
     return shop;

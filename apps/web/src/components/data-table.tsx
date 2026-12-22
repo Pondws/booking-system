@@ -1,11 +1,22 @@
 "use client";
 
 import {
-  flexRender, metaHelper, tableFeatures, useTable,
-  type ColumnDef, type RowData,
+  flexRender,
+  metaHelper,
+  tableFeatures,
+  useTable,
+  type ColumnDef,
+  type RowData,
 } from "@tanstack/react-table";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 
 /** feature ที่ตารางกลางใช้: ตอนนี้มีแค่ให้คอลัมน์กำหนด className ได้ */
 export const dataTableFeatures = tableFeatures({
@@ -26,8 +37,13 @@ type DataTableProps<TData extends RowData> = {
 };
 
 export function DataTable<TData extends RowData>({
-  columns, data, getRowId, isLoading = false,
-  emptyMessage = "ไม่มีข้อมูล", rowClassName, className,
+  columns,
+  data,
+  getRowId,
+  isLoading = false,
+  emptyMessage = "ไม่มีข้อมูล",
+  rowClassName,
+  className,
 }: DataTableProps<TData>) {
   const table = useTable({
     features: dataTableFeatures,
@@ -55,12 +71,17 @@ export function DataTable<TData extends RowData>({
           {isLoading ? (
             [0, 1, 2].map((i) => (
               <TableRow key={i}>
-                <TableCell colSpan={columns.length}><Skeleton className="h-6 w-full" /></TableCell>
+                <TableCell colSpan={columns.length}>
+                  <Skeleton className="h-6 w-full" />
+                </TableCell>
               </TableRow>
             ))
           ) : rows.length === 0 ? (
             <TableRow>
-              <TableCell colSpan={columns.length} className="h-24 text-center text-muted-foreground">
+              <TableCell
+                colSpan={columns.length}
+                className="h-24 text-center text-muted-foreground"
+              >
                 {emptyMessage}
               </TableCell>
             </TableRow>

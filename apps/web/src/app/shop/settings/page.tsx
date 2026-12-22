@@ -12,5 +12,5 @@ export default function ShopSettingsPage() {
         <SettingsSection />
       </div>
     </ShopGate>
-  )
+  );
 }

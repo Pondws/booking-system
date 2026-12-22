@@ -7,7 +7,7 @@ const MAX_MEM = 256 * 1024 * 1024;
 
 function scrypt(password: string, salt: Buffer, opts: ScryptOptions): Promise<Buffer> {
   return new Promise((resolve, reject) => {
-    scryptCb(password, salt, KEY_LEN, {...opts, maxmem: MAX_MEM}, (err, key) =>
+    scryptCb(password, salt, KEY_LEN, { ...opts, maxmem: MAX_MEM }, (err, key) =>
       err ? reject(err) : resolve(key),
     );
   });
@@ -16,7 +16,14 @@ function scrypt(password: string, salt: Buffer, opts: ScryptOptions): Promise<Bu
 export async function hashPassword(password: string): Promise<string> {
   const salt = randomBytes(SALT_EN);
   const key = await scrypt(password.normalize("NFKC"), salt, PARAMS);
-  return ['scrypt', PARAMS.N, PARAMS.r, PARAMS.p, salt.toString("base64url"), key.toString("base64url")].join("$");
+  return [
+    "scrypt",
+    PARAMS.N,
+    PARAMS.r,
+    PARAMS.p,
+    salt.toString("base64url"),
+    key.toString("base64url"),
+  ].join("$");
 }
 
 export async function verifyPassword(password: string, stored: string): Promise<boolean> {
@@ -33,7 +40,7 @@ export async function verifyPassword(password: string, stored: string): Promise<
       p: Number(p),
     });
 
-    return timingSafeEqual(actual, expected)
+    return timingSafeEqual(actual, expected);
   } catch {
     return false;
   }

@@ -2,9 +2,12 @@ import axios, { isAxiosError } from "axios";
 import type { z } from "zod";
 
 export class ApiError extends Error {
-  constructor(public status: number, public body: unknown) {
+  constructor(
+    public status: number,
+    public body: unknown,
+  ) {
     super(`API error ${status}`);
-  };
+  }
 }
 
 export const http = axios.create({
@@ -15,7 +18,7 @@ export const http = axios.create({
 });
 
 function rethrow(err: unknown): never {
-  if (isAxiosError(err) && err.response) throw new ApiError(err.response.status, err.response.data)
+  if (isAxiosError(err) && err.response) throw new ApiError(err.response.status, err.response.data);
   throw err;
 }
 
@@ -23,11 +26,15 @@ export async function apiGet<S extends z.ZodType>(path: string, schema: S): Prom
   try {
     return schema.parse((await http.get(path)).data);
   } catch (err) {
-    rethrow(err)
+    rethrow(err);
   }
 }
 
-export async function apiPost<S extends z.ZodType>(path: string, body: unknown, schema: S): Promise<z.output<S>> {
+export async function apiPost<S extends z.ZodType>(
+  path: string,
+  body: unknown,
+  schema: S,
+): Promise<z.output<S>> {
   try {
     return schema.parse((await http.post(path, body)).data);
   } catch (e) {
@@ -43,7 +50,11 @@ export async function apiPostVoid(path: string, body?: unknown): Promise<void> {
   }
 }
 
-export async function apiPatch<S extends z.ZodType>(path: string, body: unknown, schema: S): Promise<z.output<S>> {
+export async function apiPatch<S extends z.ZodType>(
+  path: string,
+  body: unknown,
+  schema: S,
+): Promise<z.output<S>> {
   try {
     return schema.parse((await http.patch(path, body)).data);
   } catch (e) {

@@ -24,7 +24,17 @@ type DateFieldProps = {
 };
 
 /** เลือกวันเดียว หน้าตาและ prop เหมือน TextField แต่ค่าเป็น "YYYY-MM-DD" */
-export function DateField({ label, value, onChange, min, max, error, placeholder = "เลือกวันที่", disabled, id }: DateFieldProps) {
+export function DateField({
+  label,
+  value,
+  onChange,
+  min,
+  max,
+  error,
+  placeholder = "เลือกวันที่",
+  disabled,
+  id,
+}: DateFieldProps) {
   const autoId = useId();
   const triggerId = id ?? autoId;
   const errorId = `${triggerId}-error`;
@@ -63,7 +73,11 @@ export function DateField({ label, value, onChange, min, max, error, placeholder
           />
         </PopoverContent>
       </Popover>
-      {error && <p id={errorId} className="text-sm text-destructive">{error}</p>}
+      {error && (
+        <p id={errorId} className="text-sm text-destructive">
+          {error}
+        </p>
+      )}
     </div>
   );
 }

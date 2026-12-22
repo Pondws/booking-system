@@ -1,15 +1,12 @@
 import { apiGet } from "@/lib/api-client";
-import {
-  publicServiceSchema,
-  publicShopSchema
-} from "@booking/shared";
+import { publicServiceSchema, publicShopSchema } from "@booking/shared";
 
 import { useQuery } from "@tanstack/react-query";
 import { catalogKeys } from "../catalog/queries";
 
 const paths = {
   shop: (slug: string) => `/shops/${encodeURIComponent(slug)}`,
-  services: (slug: string) => `/shops/${encodeURIComponent(slug)}/services`
+  services: (slug: string) => `/shops/${encodeURIComponent(slug)}/services`,
 } as const;
 
 export const shopKeys = {
@@ -20,7 +17,7 @@ export const shopKeys = {
 export function useShop(slug: string) {
   return useQuery({
     queryKey: shopKeys.detail(slug),
-    queryFn: () => apiGet(paths.shop(slug), publicShopSchema)
+    queryFn: () => apiGet(paths.shop(slug), publicShopSchema),
   });
 }
 

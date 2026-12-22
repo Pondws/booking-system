@@ -25,7 +25,9 @@ describe("SessionGuard", () => {
 
   it("route ที่ไม่ได้ติด @Public และไม่มี session → 401", async () => {
     auth.findSessionUser.mockResolvedValue(null);
-    await expect(guard.canActivate(ctxWith({ cookies: {} }))).rejects.toBeInstanceOf(UnauthorizedException);
+    await expect(guard.canActivate(ctxWith({ cookies: {} }))).rejects.toBeInstanceOf(
+      UnauthorizedException,
+    );
   });
 
   it("ไม่มี cookies เลย (cookie-parser ไม่ทำงาน) → ยัง 401 ไม่ crash", async () => {

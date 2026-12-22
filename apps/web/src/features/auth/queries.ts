@@ -32,7 +32,11 @@ export function useRegister() {
   return useMutation({
     mutationFn: async (input: RegisterInput) => {
       await apiPost("/auth/register", input, publicUserSchema);
-      return apiPost("/auth/login", { email: input.email, password: input.password }, publicUserSchema);
+      return apiPost(
+        "/auth/login",
+        { email: input.email, password: input.password },
+        publicUserSchema,
+      );
     },
     onSuccess: (user) => qc.setQueryData(authKeys.me, user),
   });

@@ -7,7 +7,7 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuTrigger
+  DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { errorMessage } from "@/lib/api-client";
 import { useSetServiceStatus } from "./queries";
@@ -36,7 +36,9 @@ export function ServiceRowActions({ id, name, status }: Props) {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<Button variant="ghost" size="icon" aria-label={`จัดการ ${name}`} />}>
+      <DropdownMenuTrigger
+        render={<Button variant="ghost" size="icon" aria-label={`จัดการ ${name}`} />}
+      >
         <MoreHorizontal />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">

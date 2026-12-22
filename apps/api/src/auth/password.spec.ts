@@ -13,7 +13,7 @@ describe("password", () => {
 
   it("รหัสเดียวกัน hash 2 ครั้งได้ผลไม่เหมือนกัน (salt)", async () => {
     const [a, b] = await Promise.all([hashPassword("same"), hashPassword("same")]);
-    expect(a).not.toBe(b)
+    expect(a).not.toBe(b);
   });
 
   it("hash ไม่มีรหัสผ่านอยู่ข้างใน", async () => {
@@ -38,4 +38,4 @@ describe("password", () => {
     expect(needsRehash("scrypt$16384$8$1$a$b")).toBe(true);
     expect(needsRehash("scrypt$131072$8$1$a$b")).toBe(false);
   });
-})
+});

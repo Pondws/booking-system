@@ -7,7 +7,14 @@ import type { Holiday } from "@booking/shared";
 import { ErrorState } from "@/components/error-state";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ApiError, errorMessage } from "@/lib/api-client";
 import { dayCount, formatDayRange, todayIn } from "@/lib/format";
@@ -20,7 +27,6 @@ export function HolidayList() {
 
   return (
     <div className="flex flex-col gap-4">
-
       {error ? (
         <ErrorState error={error} onRetry={() => refetch()} />
       ) : isPending ? (
@@ -41,10 +47,13 @@ export function HolidayList() {
                   {h.startDate <= today && <Badge variant="secondary">กำลังหยุด</Badge>}
                 </div>
                 <p className="truncate text-sm text-muted-foreground">
-                  {dayCount(h.startDate, h.endDate)} วัน{h.note ? ` · ${h.note}` : ""}
+                  {dayCount(h.startDate, h.endDate)} วัน
+                  {h.note ? ` · ${h.note}` : ""}
                 </p>
               </div>
-              <Button variant="ghost" size="sm" onClick={() => setDeleting(h)}>ลบ</Button>
+              <Button variant="ghost" size="sm" onClick={() => setDeleting(h)}>
+                ลบ
+              </Button>
             </li>
           ))}
         </ul>
@@ -55,7 +64,13 @@ export function HolidayList() {
   );
 }
 
-function DeleteHolidayDialog({ holiday, onClose }: { holiday: Holiday | null; onClose: () => void }) {
+function DeleteHolidayDialog({
+  holiday,
+  onClose,
+}: {
+  holiday: Holiday | null;
+  onClose: () => void;
+}) {
   const del = useDeleteHoliday();
 
   async function onConfirm() {
@@ -79,10 +94,15 @@ function DeleteHolidayDialog({ holiday, onClose }: { holiday: Holiday | null; on
       <DialogContent className="sm:max-w-sm">
         <DialogHeader>
           <DialogTitle>ลบวันหยุดนี้?</DialogTitle>
-          <DialogDescription>{holiday && formatDayRange(holiday.startDate, holiday.endDate)} จะกลับมาปิดให้จองตามเวลาทำการ</DialogDescription>
+          <DialogDescription>
+            {holiday && formatDayRange(holiday.startDate, holiday.endDate)}{" "}
+            จะกลับมาปิดให้จองตามเวลาทำการ
+          </DialogDescription>
         </DialogHeader>
         <DialogFooter>
-          <Button variant="outline" onClick={onClose}>ยกเลิก</Button>
+          <Button variant="outline" onClick={onClose}>
+            ยกเลิก
+          </Button>
           <Button variant="destructive" onClick={onConfirm} disabled={del.isPending}>
             {del.isPending ? "กำลังลบ…" : "ลบวันหยุด"}
           </Button>

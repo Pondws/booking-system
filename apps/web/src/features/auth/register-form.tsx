@@ -14,7 +14,11 @@ import { useRegister } from "./queries";
 export function RegisterForm() {
   const router = useRouter();
   const registerUser = useRegister();
-  const { register, handleSubmit, formState: { errors } } = useForm({
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm({
     resolver: zodResolver(registerInputSchema),
     defaultValues: { name: "", email: "", password: "" },
   });
@@ -25,7 +29,9 @@ export function RegisterForm() {
 
   return (
     <Card className="w-full max-w-sm">
-      <CardHeader><CardTitle>สมัครสมาชิก</CardTitle></CardHeader>
+      <CardHeader>
+        <CardTitle>สมัครสมาชิก</CardTitle>
+      </CardHeader>
       <CardContent>
         <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
           <TextField
@@ -50,13 +56,18 @@ export function RegisterForm() {
           />
 
           {registerUser.error && (
-            <p role="alert" className="text-sm text-destructive">{errorMessage(registerUser.error)}</p>
+            <p role="alert" className="text-sm text-destructive">
+              {errorMessage(registerUser.error)}
+            </p>
           )}
           <Button type="submit" disabled={registerUser.isPending}>
             {registerUser.isPending ? "กำลังสมัคร…" : "สมัครสมาชิก"}
           </Button>
           <p className="text-sm text-muted-foreground">
-            มีบัญชีแล้ว? <Link href="/login" className="underline">เข้าสู่ระบบ</Link>
+            มีบัญชีแล้ว?{" "}
+            <Link href="/login" className="underline">
+              เข้าสู่ระบบ
+            </Link>
           </p>
         </form>
       </CardContent>

@@ -11,7 +11,7 @@ const settingSelect = {
 
 @Injectable()
 export class ShopService {
-  constructor(private readonly prisma: PrismaService) { }
+  constructor(private readonly prisma: PrismaService) {}
 
   getSetting(shopId: string): Promise<ShopSettings> {
     return this.prisma.shop.findUniqueOrThrow({

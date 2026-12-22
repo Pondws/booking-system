@@ -2,7 +2,11 @@ import { NotFoundException } from "@nestjs/common";
 import { ScheduleService } from "./schedule.service";
 
 const prisma = {
-  businessHour: { findMany: jest.fn(), deleteMany: jest.fn(), createMany: jest.fn() },
+  businessHour: {
+    findMany: jest.fn(),
+    deleteMany: jest.fn(),
+    createMany: jest.fn(),
+  },
   shop: { findUnique: jest.fn() },
   $transaction: jest.fn(),
 };
@@ -16,7 +20,9 @@ describe("putHours", () => {
     await service.putHours("shop-1", [{ weekday: 1, openMin: 600, closeMin: 720 }]);
 
     expect(prisma.$transaction).toHaveBeenCalledTimes(1);
-    expect(prisma.businessHour.deleteMany).toHaveBeenCalledWith({ where: { shopId: "shop-1" } });
+    expect(prisma.businessHour.deleteMany).toHaveBeenCalledWith({
+      where: { shopId: "shop-1" },
+    });
     expect(prisma.businessHour.createMany).toHaveBeenCalledWith({
       data: [{ shopId: "shop-1", weekday: 1, openMin: 600, closeMin: 720 }],
     });
@@ -31,7 +37,10 @@ describe("getPublicHours", () => {
   });
 
   it("คืน timezone + เวลาทำการของร้านนั้น", async () => {
-    prisma.shop.findUnique.mockResolvedValue({ id: "shop-1", timezone: "Asia/Bangkok" });
+    prisma.shop.findUnique.mockResolvedValue({
+      id: "shop-1",
+      timezone: "Asia/Bangkok",
+    });
     prisma.businessHour.findMany.mockResolvedValue([{ weekday: 1, openMin: 600, closeMin: 720 }]);
 
     await expect(service.getPublicHours("a")).resolves.toEqual({

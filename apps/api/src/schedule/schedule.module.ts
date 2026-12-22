@@ -6,14 +6,7 @@ import { HolidayService } from "./holiday.service";
 import { ShopHolidaysController } from "./shop-holidays.controller";
 
 @Module({
-  controllers: [
-    ShopHoursController,
-    PublicHoursController,
-    ShopHolidaysController
-  ],
-  providers: [
-    ScheduleService,
-    HolidayService,
-  ],
+  controllers: [ShopHoursController, PublicHoursController, ShopHolidaysController],
+  providers: [ScheduleService, HolidayService],
 })
-export class ScheduleModule { }
+export class ScheduleModule {}

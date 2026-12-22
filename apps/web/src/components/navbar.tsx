@@ -1,23 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import {
-  usePathname,
-  useRouter,
-} from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import type { ReactNode } from "react";
-import {
-  ChevronDown,
-  LayoutDashboard,
-  LogOut,
-  Store,
-} from "lucide-react";
+import { ChevronDown, LayoutDashboard, LogOut, Store } from "lucide-react";
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import {
-  Button,
-  buttonVariants,
-} from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -27,10 +16,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import {
-  useLogout,
-  useMe,
-} from "@/features/auth/queries";
+import { useLogout, useMe } from "@/features/auth/queries";
 
 type NavbarProps = {
   /** v1: ชื่อร้าน · v2: ชื่อแพลตฟอร์ม */
