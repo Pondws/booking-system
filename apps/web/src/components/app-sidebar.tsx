@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/sidebar";
 
 import {
+  CalendarOff,
   Scissors,
   SlidersHorizontal,
   Store
@@ -23,6 +24,7 @@ import {
 const navShop: NavItem[] = [
   { title: "บริการ", url: "/shop/services", icon: Scissors },
   { title: "กติกาการจอง", url: "/shop/settings", icon: SlidersHorizontal },
+  { title: "วันหยุด", url: "/shop/holidays", icon: CalendarOff },
 ];
 
 export function AppSidebar(props: ComponentProps<typeof Sidebar>) {
