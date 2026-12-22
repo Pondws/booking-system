@@ -3,10 +3,14 @@ import { createParamDecorator, ExecutionContext, SetMetadata } from "@nestjs/com
 import type { Request } from "express";
 
 export const IS_PUBLIC = "isPublic";
-export const Public = () => SetMetadata(IS_PUBLIC, true);
+export function Public() {
+  return SetMetadata(IS_PUBLIC, true);
+}
 
 export const ROLES = "roles";
-export const Roles = (...roles: Role[]) => SetMetadata(ROLES, roles);
+export function Roles(...roles: Role[]) {
+  return SetMetadata(ROLES, roles);
+}
 
 export type AuthedRequest = Request & { user: PublicUser };
 

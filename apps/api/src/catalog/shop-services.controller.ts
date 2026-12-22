@@ -1,6 +1,6 @@
 import { Body, Controller, Get, Param, Patch, Post } from "@nestjs/common";
 import { CatalogService } from "./catalog.service";
-import { CurrentUser, Public, Roles } from "../auth/decorators";
+import { CurrentUser, Roles } from "../auth/decorators";
 import {
   createServiceSchema,
   updateServiceSchema,
@@ -8,21 +8,9 @@ import {
   type Service,
   type CreateServiceInput,
   type UpdateServiceInput,
-  shopSlugSchema,
   idSchema,
 } from "@booking/shared";
 import { shopIdOf } from "../common/shop-id-of";
-
-@Controller("shops/:slug/services")
-export class PublicServicesController {
-  constructor(private readonly catalog: CatalogService) {}
-
-  @Public()
-  @Get()
-  list(@Param("slug", { schema: shopSlugSchema }) slug: string) {
-    return this.catalog.listPublic(slug);
-  }
-}
 
 @Roles("OWNER")
 @Controller("shop/services")

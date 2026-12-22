@@ -1,11 +1,15 @@
 import { putHoursSchema } from "@booking/shared";
 
-const h = (weekday: number, openMin: number, closeMin: number) => ({
-  weekday,
-  openMin,
-  closeMin,
-});
-const parse = (hours: unknown[]) => putHoursSchema.safeParse({ hours });
+function h(weekday: number, openMin: number, closeMin: number) {
+  return {
+    weekday,
+    openMin,
+    closeMin,
+  };
+}
+function parse(hours: unknown[]) {
+  return putHoursSchema.safeParse({ hours });
+}
 
 describe("putHoursSchema", () => {
   describe("ทางปกติ", () => {

@@ -10,7 +10,7 @@ const hourSelect = {
 } satisfies Prisma.BusinessHourSelect;
 
 @Injectable()
-export class ScheduleService {
+export class BusinessHourService {
   constructor(private readonly prisma: PrismaService) {}
 
   getHours(shopId: string): Promise<BusinessHour[]> {

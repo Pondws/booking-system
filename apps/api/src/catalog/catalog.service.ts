@@ -27,20 +27,24 @@ type PublicServiceRow = Prisma.ServiceGetPayload<{
   select: typeof publicServiceSelect;
 }>;
 
-const toService = (r: ServiceRow): Service => ({
-  id: r.id,
-  name: r.name,
-  durationMin: r.durationMin,
-  price: r.price.toFixed(2),
-  status: r.status,
-});
+function toService(r: ServiceRow): Service {
+  return {
+    id: r.id,
+    name: r.name,
+    durationMin: r.durationMin,
+    price: r.price.toFixed(2),
+    status: r.status,
+  };
+}
 
-const toPublicService = (r: PublicServiceRow): PublicService => ({
-  id: r.id,
-  name: r.name,
-  durationMin: r.durationMin,
-  price: r.price.toFixed(2),
-});
+function toPublicService(r: PublicServiceRow): PublicService {
+  return {
+    id: r.id,
+    name: r.name,
+    durationMin: r.durationMin,
+    price: r.price.toFixed(2),
+  };
+}
 
 @Injectable()
 export class CatalogService {

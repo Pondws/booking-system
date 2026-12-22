@@ -16,7 +16,7 @@ export class ShopSettingsController {
 
   @Get()
   get(@CurrentUser() user: PublicUser): Promise<ShopSettings> {
-    return this.shop.getSetting(shopIdOf(user));
+    return this.shop.getSettings(shopIdOf(user));
   }
 
   @Patch()

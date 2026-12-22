@@ -1,5 +1,5 @@
 import { NotFoundException } from "@nestjs/common";
-import { ScheduleService } from "./schedule.service";
+import { BusinessHourService } from "./business-hour.service";
 
 const prisma = {
   businessHour: {
@@ -10,7 +10,7 @@ const prisma = {
   shop: { findUnique: jest.fn() },
   $transaction: jest.fn(),
 };
-const service = new ScheduleService(prisma as never);
+const service = new BusinessHourService(prisma as never);
 
 beforeEach(() => jest.resetAllMocks());
 
