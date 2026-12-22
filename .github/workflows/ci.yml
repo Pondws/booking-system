@@ -49,6 +49,7 @@ jobs:
       - run: pnpm --filter api db:migrate
       - run: pnpm db:seed
 
+      - run: pnpm format:check
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
