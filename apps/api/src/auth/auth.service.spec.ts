@@ -34,7 +34,8 @@ describe("AuthService.register", () => {
         code: "P2002",
         clientVersion: "test"
       })
-    )
+    );
+    await expect(service.register(input)).rejects.toBeInstanceOf(ConflictException);
   });
 
   it("error อื่นของ DB -> โยนต่อ (ไม่แปลงเป็น 409 มั่วๆ)", async () => {

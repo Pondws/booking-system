@@ -12,7 +12,7 @@ const publicUserSelect = {
   name: true,
   role: true,
   shopId: true
-} as const;
+} satisfies Prisma.UserSelect;
 
 export const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000; //  7 days
 const INVALID_LOGIN = "อีเมลหรือรหัสผ่านไม่ถูกต้อง";
@@ -35,7 +35,7 @@ export class AuthService {
       })
     } catch (error) {
       if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
-        throw new ConflictException("อีเมลนี้ไม่ถูกใช้แล้ว")
+        throw new ConflictException("อีเมลนี้ถูกใช้แล้ว")
       }
       throw (error)
     }

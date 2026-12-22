@@ -7,5 +7,6 @@ import { ShopService } from './shop.service';
 @Module({
   controllers: [PublicShopController, ShopController, ShopSettingsController],
   providers: [ShopService],
+  exports: [ShopService],
 })
 export class ShopModule {}
