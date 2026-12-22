@@ -51,6 +51,14 @@ export async function apiPatch<S extends z.ZodType>(path: string, body: unknown,
   }
 }
 
+export async function apiDelete(path: string): Promise<void> {
+  try {
+    await http.delete(path);
+  } catch (e) {
+    rethrow(e);
+  }
+}
+
 export function serverIssues(error: unknown): { path: string; message: string }[] {
   if (!(error instanceof ApiError) || error.status !== 400) return [];
   const raw = (error.body as { message?: unknown } | null)?.message;

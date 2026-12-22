@@ -37,3 +37,21 @@ export function formatDuration(min: number): string {
   const h = Math.floor(min / 60), m = min % 60;
   return m === 0 ? `${h} ชั่วโมง` : `${h} ชม. ${m} นาที`;
 }
+
+/** วันที่ล้วน "2026-12-31" → "พฤ. 31 ธ.ค. 2569" (อ่านเป็น UTC วันที่จะไม่เลื่อนตาม timezone ของเครื่อง) */
+export const formatDay = (date: string) =>
+  fmt("UTC", { weekday: "short", day: "numeric", month: "short", year: "numeric" }).format(
+    new Date(`${date}T00:00:00Z`),
+  );
+
+/** วันนี้ตามเวลาร้าน เช่น "2026-12-22" */
+export const todayIn = (tz = DEFAULT_TZ) =>
+  new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+
+/** จำนวนวันจาก start ถึง end รวมทั้งสองวัน */
+export const dayCount = (start: string, end: string) => (Date.parse(end) - Date.parse(start)) / 86_400_000 + 1;
+
+// lib/format.ts
+/** "พฤ. 31 ธ.ค. 2569" หรือ "พฤ. 24 ธ.ค. 2569 – ส. 26 ธ.ค. 2569" */
+export const formatDayRange = (start: string, end: string) =>
+  start === end ? formatDay(start) : `${formatDay(start)} – ${formatDay(end)}`;
