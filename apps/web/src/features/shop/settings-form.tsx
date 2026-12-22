@@ -2,7 +2,7 @@
 
 import { TextField } from "@/components/form/text-field";
 import { Button } from "@/components/ui/button";
-import { useShopSettings, useUpdateShopSettings } from "./settings-queries";
+import { useShopSettings, useUpdateShopSettings } from "./queries";
 import { ShopSettings, shopSettingsSchema, UpdateShopSettingsInput } from "@booking/shared";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -53,7 +53,7 @@ function SettingsForm({ initial }: { initial: ShopSettings }) {
 
   const { errors, isSubmitting, isDirty, dirtyFields } = form.formState;
 
-  const onSubmit = form.handleSubmit(async (values) => {
+  const handleSave = form.handleSubmit(async (values) => {
     const patch: UpdateShopSettingsInput = Object.fromEntries(
       FIELDS.filter((f) => dirtyFields[f.name]).map((f) => [f.name, values[f.name]]),
     );
@@ -73,7 +73,7 @@ function SettingsForm({ initial }: { initial: ShopSettings }) {
 
   return (
     <form
-      onSubmit={onSubmit}
+      onSubmit={handleSave}
       noValidate
       className="flex max-w-md flex-col gap-5 rounded-xl border p-5"
     >

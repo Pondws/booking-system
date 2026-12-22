@@ -1,6 +1,6 @@
 import { ShopGate } from "@/features/shop/shop-gate";
 import { HolidayList } from "@/features/schedule/holiday-list";
-import { AddHolidayButton } from "@/features/schedule/้holiday-button";
+import { AddHolidayButton } from "@/features/schedule/holiday-dialog-button";
 
 export const instant = false;
 

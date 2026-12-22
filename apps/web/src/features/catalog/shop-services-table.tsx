@@ -1,17 +1,18 @@
 "use client";
+
 import { DataTable } from "@/components/data-table";
 import { ErrorState } from "@/components/error-state";
-import { shopServiceColumns } from "./columns";
+import { serviceColumns } from "./columns";
 import { useShopServices } from "./queries";
 
-export function ShopServicesTable() {
+export function ServiceTable() {
   const { data, error, isPending, refetch } = useShopServices();
 
   if (error) return <ErrorState error={error} onRetry={() => refetch()} />;
 
   return (
     <DataTable
-      columns={shopServiceColumns}
+      columns={serviceColumns}
       data={data}
       getRowId={(s) => s.id}
       isLoading={isPending}

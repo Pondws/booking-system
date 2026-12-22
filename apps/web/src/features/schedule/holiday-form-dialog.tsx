@@ -37,7 +37,7 @@ export function HolidayFormDialog({ open, onOpenChange }: Props) {
     name: ["startDate", "endDate"],
   });
 
-  const onSubmit = form.handleSubmit(async (values) => {
+  const handleSave = form.handleSubmit(async (values) => {
     try {
       const h = await create.mutateAsync(values);
       toast(`เพิ่มวันหยุด ${formatDay(h.startDate)} แล้ว`);
@@ -56,7 +56,7 @@ export function HolidayFormDialog({ open, onOpenChange }: Props) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
-        <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
+        <form onSubmit={handleSave} noValidate className="flex flex-col gap-5">
           <DialogHeader>
             <DialogTitle>เพิ่มวันหยุด</DialogTitle>
             <DialogDescription>ลูกค้าจะจองวันที่อยู่ในช่วงนี้ไม่ได้ คิวที่จองไว้แล้วไม่ถูกยกเลิกให้</DialogDescription>

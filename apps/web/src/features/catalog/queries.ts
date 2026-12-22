@@ -5,10 +5,12 @@ import {
   type CreateServiceInput,
   type UpdateServiceInput,
   type ServiceStatus,
+  publicServiceSchema,
 } from "@booking/shared";
 import { apiGet, apiPost, apiPatch } from "@/lib/api-client";
 
 const paths = {
+  publicServices: (slug: string) => `/shops/${encodeURIComponent(slug)}/services`,
   shopServices: "/shop/services",
   shopService: (id: string) => `/shop/services/${encodeURIComponent(id)}`,
 } as const;
@@ -64,5 +66,12 @@ export function useUpdateService() {
     mutationFn: ({ id, body }: { id: string; body: UpdateServiceInput }) =>
       apiPatch(paths.shopService(id), body, serviceSchema),
     onSuccess: () => qc.invalidateQueries({ queryKey: catalogKeys.all }),
+  });
+}
+
+export function usePublicServices(slug: string) {
+  return useQuery({
+    queryKey: [...catalogKeys.public(), slug],
+    queryFn: () => apiGet(paths.publicServices(slug), publicServiceSchema.array()),
   });
 }
