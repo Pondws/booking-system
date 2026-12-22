@@ -14,11 +14,9 @@ const prisma = {
 };
 const service = new CatalogService(prisma as unknown as PrismaService);
 
-const knownError = (code: string) =>
-  new Prisma.PrismaClientKnownRequestError("x", {
-    code,
-    clientVersion: "test",
-  });
+function knownError(code: string) {
+  return new Prisma.PrismaClientKnownRequestError("x", { code, clientVersion: "test" });
+}
 
 describe("listPublic", () => {
   it("ร้านไม่มีอยู่จริง → 404 และไม่ query บริการต่อ", async () => {

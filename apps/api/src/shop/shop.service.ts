@@ -13,7 +13,7 @@ const settingSelect = {
 export class ShopService {
   constructor(private readonly prisma: PrismaService) {}
 
-  getSetting(shopId: string): Promise<ShopSettings> {
+  getSettings(shopId: string): Promise<ShopSettings> {
     return this.prisma.shop.findUniqueOrThrow({
       where: { id: shopId },
       select: settingSelect,

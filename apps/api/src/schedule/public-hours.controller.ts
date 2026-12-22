@@ -1,5 +1,5 @@
 import { Controller, Get, Param } from "@nestjs/common";
-import { ScheduleService } from "./schedule.service";
+import { ScheduleService } from "./business-hour.service";
 import { shopSlugSchema } from "@booking/shared";
 import { Public } from "../auth/decorators";
 

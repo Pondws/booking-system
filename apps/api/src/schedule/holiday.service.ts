@@ -12,16 +12,18 @@ const holidaySelect = {
 } satisfies Prisma.HolidaySelect;
 type HolidayRow = Prisma.HolidayGetPayload<{ select: typeof holidaySelect }>;
 
-const toHoliday = (r: HolidayRow): Holiday => ({
-  id: r.id,
-  startDate: fromDbDate(r.startDate),
-  endDate: fromDbDate(r.endDate),
-  note: r.note,
-});
+function toHoliday(r: HolidayRow): Holiday {
+  return {
+    id: r.id,
+    startDate: fromDbDate(r.startDate),
+    endDate: fromDbDate(r.endDate),
+    note: r.note,
+  }
+};
 
 @Injectable()
 export class HolidayService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService) { }
 
   private async today(shopId: string): Promise<string> {
     const { timezone } = await this.prisma.shop.findUniqueOrThrow({
