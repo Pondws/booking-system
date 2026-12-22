@@ -49,8 +49,7 @@ export function HolidayFormDialog({ open, onOpenChange }: Props) {
         const field = FIELDS.find((f) => f === path);
         form.setError(field ?? "root", { message }, { shouldFocus: true });
       }
-      if (issues.length === 0)
-        form.setError("root", { message: errorMessage(error) });
+      if (issues.length === 0) form.setError("root", { message: errorMessage(error) });
     }
   });
 
@@ -60,9 +59,7 @@ export function HolidayFormDialog({ open, onOpenChange }: Props) {
         <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
           <DialogHeader>
             <DialogTitle>เพิ่มวันหยุด</DialogTitle>
-            <DialogDescription>
-              ลูกค้าจะจองวันที่อยู่ในช่วงนี้ไม่ได้ คิวที่จองไว้แล้วไม่ถูกยกเลิกให้
-            </DialogDescription>
+            <DialogDescription>ลูกค้าจะจองวันที่อยู่ในช่วงนี้ไม่ได้ คิวที่จองไว้แล้วไม่ถูกยกเลิกให้</DialogDescription>
           </DialogHeader>
 
           <DateRangeField
@@ -97,11 +94,7 @@ export function HolidayFormDialog({ open, onOpenChange }: Props) {
           )}
 
           <DialogFooter>
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => onOpenChange(false)}
-            >
+            <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
               ยกเลิก
             </Button>
             <Button type="submit" disabled={isSubmitting}>

@@ -1,15 +1,6 @@
 import { z } from "zod";
 
-const WEEKDAY_TH = [
-  "",
-  "จันทร์",
-  "อังคาร",
-  "พุธ",
-  "พฤหัสบดี",
-  "ศุกร์",
-  "เสาร์",
-  "อาทิตย์",
-];
+const WEEKDAY_TH = ["", "จันทร์", "อังคาร", "พุธ", "พฤหัสบดี", "ศุกร์", "เสาร์", "อาทิตย์"];
 
 export const weekdaySchema = z
   .int({ error: "วันไม่ถูกต้อง" })
@@ -35,9 +26,7 @@ export const businessHourSchema = z
 export type BusinessHour = z.infer<typeof businessHourSchema>;
 
 export function normalizeHours(hours: BusinessHour[]): BusinessHour[] {
-  const sorted = [...hours].sort(
-    (a, b) => a.weekday - b.weekday || a.openMin - b.openMin,
-  );
+  const sorted = [...hours].sort((a, b) => a.weekday - b.weekday || a.openMin - b.openMin);
   const result: BusinessHour[] = [];
   for (const h of sorted) {
     const last = result.at(-1);

@@ -16,8 +16,7 @@ export function useShopSettings() {
 export function useUpdateShopSettings() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (body: UpdateShopSettingInput) =>
-      apiPatch(path, body, shopSettingSchema),
+    mutationFn: (body: UpdateShopSettingInput) => apiPatch(path, body, shopSettingSchema),
     onSuccess: (data) => qc.setQueryData(settingsKeys.all, data),
   });
 }

@@ -1,10 +1,6 @@
 import { z } from "zod";
 
-export const emailSchema = z
-  .string()
-  .trim()
-  .toLowerCase()
-  .pipe(z.email().max(254));
+export const emailSchema = z.string().trim().toLowerCase().pipe(z.email().max(254));
 export const roleSchema = z.enum(["CUSTOMER", "STAFF", "OWNER"]);
 
 export const registerInputSchema = z.object({

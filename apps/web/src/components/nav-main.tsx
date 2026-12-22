@@ -26,9 +26,7 @@ export function NavMain({ label, items }: { label: string; items: NavItem[] }) {
             <SidebarMenuItem key={item.url}>
               <SidebarMenuButton
                 render={<Link href={item.url} />}
-                isActive={
-                  pathname === item.url || pathname.startsWith(`${item.url}/`)
-                }
+                isActive={pathname === item.url || pathname.startsWith(`${item.url}/`)}
                 tooltip={item.title}
               >
                 <item.icon />

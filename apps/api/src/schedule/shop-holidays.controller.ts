@@ -1,25 +1,17 @@
-import {
-  Body,
-  Controller,
-  Get,
-  Post,
-  Delete,
-  HttpCode,
-  Param,
-} from '@nestjs/common';
-import { CurrentUser, Roles } from '../auth/decorators';
-import { HolidayService } from './holiday.service';
+import { Body, Controller, Get, Post, Delete, HttpCode, Param } from "@nestjs/common";
+import { CurrentUser, Roles } from "../auth/decorators";
+import { HolidayService } from "./holiday.service";
 import {
   createHolidaySchema,
   type PublicUser,
   type CreateHolidayInput,
   type Holiday,
   idSchema,
-} from '@booking/shared';
-import { shopIdOf } from '../common/shop-id-of';
+} from "@booking/shared";
+import { shopIdOf } from "../common/shop-id-of";
 
-@Roles('OWNER')
-@Controller('shop/holidays')
+@Roles("OWNER")
+@Controller("shop/holidays")
 export class ShopHolidaysController {
   constructor(private readonly holidays: HolidayService) {}
 
@@ -36,11 +28,11 @@ export class ShopHolidaysController {
     return this.holidays.create(shopIdOf(user), body);
   }
 
-  @Delete(':id')
+  @Delete(":id")
   @HttpCode(204)
   remove(
     @CurrentUser() user: PublicUser,
-    @Param('id', { schema: idSchema }) id: string,
+    @Param("id", { schema: idSchema }) id: string,
   ): Promise<void> {
     return this.holidays.remove(shopIdOf(user), id);
   }

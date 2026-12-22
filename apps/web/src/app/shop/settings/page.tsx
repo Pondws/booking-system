@@ -7,9 +7,7 @@ export default function ShopSettingsPage() {
       <div className="flex flex-col gap-5">
         <div>
           <h1 className="text-2xl font-semibold">กติกาการจอง</h1>
-          <p className="text-sm text-muted-foreground">
-            ใช้กับการจองใหม่ทั้งหมดของร้าน
-          </p>
+          <p className="text-sm text-muted-foreground">ใช้กับการจองใหม่ทั้งหมดของร้าน</p>
         </div>
         <SettingsSection />
       </div>

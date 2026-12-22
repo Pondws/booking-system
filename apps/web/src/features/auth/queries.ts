@@ -1,9 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import {
-  publicUserSchema,
-  type LoginInput,
-  type RegisterInput,
-} from "@booking/shared";
+import { publicUserSchema, type LoginInput, type RegisterInput } from "@booking/shared";
 import { apiGet, apiPost, apiPostVoid, ApiError } from "@/lib/api-client";
 
 export const authKeys = { me: ["auth", "me"] as const };
@@ -26,8 +22,7 @@ export function useMe() {
 export function useLogin() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (input: LoginInput) =>
-      apiPost("/auth/login", input, publicUserSchema),
+    mutationFn: (input: LoginInput) => apiPost("/auth/login", input, publicUserSchema),
     onSuccess: (user) => qc.setQueryData(authKeys.me, user),
   });
 }
@@ -59,12 +54,6 @@ export function useLogout() {
 }
 
 export function safeNext(next: string | null): string {
-  if (
-    !next ||
-    !next.startsWith("/") ||
-    next.startsWith("//") ||
-    next.startsWith("/\\")
-  )
-    return "/";
+  if (!next || !next.startsWith("/") || next.startsWith("//") || next.startsWith("/\\")) return "/";
   return next;
 }

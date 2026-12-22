@@ -1,7 +1,7 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
-import { PrismaService } from '../prisma/prisma.service';
-import { BusinessHour, PublicHours } from '@booking/shared';
-import { Prisma } from '../generated/prisma/client';
+import { Injectable, NotFoundException } from "@nestjs/common";
+import { PrismaService } from "../prisma/prisma.service";
+import { BusinessHour, PublicHours } from "@booking/shared";
+import { Prisma } from "../generated/prisma/client";
 
 const hourSelect = {
   weekday: true,
@@ -17,14 +17,11 @@ export class ScheduleService {
     return this.prisma.businessHour.findMany({
       where: { shopId },
       select: hourSelect,
-      orderBy: [{ weekday: 'asc' }, { openMin: 'asc' }],
+      orderBy: [{ weekday: "asc" }, { openMin: "asc" }],
     });
   }
 
-  async putHours(
-    shopId: string,
-    hours: BusinessHour[],
-  ): Promise<BusinessHour[]> {
+  async putHours(shopId: string, hours: BusinessHour[]): Promise<BusinessHour[]> {
     await this.prisma.$transaction([
       this.prisma.businessHour.deleteMany({ where: { shopId } }),
       this.prisma.businessHour.createMany({
@@ -44,7 +41,7 @@ export class ScheduleService {
       where: { slug },
       select: { id: true, timezone: true },
     });
-    if (!shop) throw new NotFoundException('ไม่พบร้านนี้');
+    if (!shop) throw new NotFoundException("ไม่พบร้านนี้");
     return { timezone: shop.timezone, hours: await this.getHours(shop.id) };
   }
 }

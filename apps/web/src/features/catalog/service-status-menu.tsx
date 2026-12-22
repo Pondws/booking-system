@@ -33,14 +33,9 @@ export function ServiceStatusMenu({ id, name, status }: Props) {
       {
         onSuccess: () => {
           if (!withUndo) return;
-          toast(
-            next === "ACTIVE"
-              ? `เปิดให้จอง "${name}" แล้ว`
-              : `ปิด "${name}" ชั่วคราวแล้ว`,
-            {
-              action: { label: "เลิกทำ", onClick: () => change(prev, false) },
-            },
-          );
+          toast(next === "ACTIVE" ? `เปิดให้จอง "${name}" แล้ว` : `ปิด "${name}" ชั่วคราวแล้ว`, {
+            action: { label: "เลิกทำ", onClick: () => change(prev, false) },
+          });
         },
         onError: (err) => toast.error(errorMessage(err)),
       },
@@ -69,16 +64,9 @@ export function ServiceStatusMenu({ id, name, status }: Props) {
         <ChevronDown className="size-3.5 opacity-60" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start">
-        <DropdownMenuRadioGroup
-          value={status}
-          onValueChange={(v) => change(v as Status, true)}
-        >
-          <DropdownMenuRadioItem value="ACTIVE">
-            {LABEL.ACTIVE}
-          </DropdownMenuRadioItem>
-          <DropdownMenuRadioItem value="INACTIVE">
-            {LABEL.INACTIVE}
-          </DropdownMenuRadioItem>
+        <DropdownMenuRadioGroup value={status} onValueChange={(v) => change(v as Status, true)}>
+          <DropdownMenuRadioItem value="ACTIVE">{LABEL.ACTIVE}</DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="INACTIVE">{LABEL.INACTIVE}</DropdownMenuRadioItem>
         </DropdownMenuRadioGroup>
       </DropdownMenuContent>
     </DropdownMenu>

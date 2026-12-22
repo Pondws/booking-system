@@ -11,9 +11,7 @@ export default function ShopHolidaysPage() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="text-2xl font-semibold">วันหยุด</h1>
-            <p className="text-sm text-muted-foreground">
-              วันที่ร้านปิดทั้งวัน แสดงเฉพาะวันหยุดที่ยังไม่ผ่านไป
-            </p>
+            <p className="text-sm text-muted-foreground">วันที่ร้านปิดทั้งวัน แสดงเฉพาะวันหยุดที่ยังไม่ผ่านไป</p>
           </div>
           <AddHolidayButton />
         </div>

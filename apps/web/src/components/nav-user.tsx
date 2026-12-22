@@ -43,9 +43,7 @@ export function NavUser() {
       </Avatar>
       <div className="grid flex-1 text-left text-sm leading-tight">
         <span className="truncate font-medium">{me.name}</span>
-        <span className="truncate text-xs text-muted-foreground">
-          {roleLabel[me.role]}
-        </span>
+        <span className="truncate text-xs text-muted-foreground">{roleLabel[me.role]}</span>
       </div>
     </>
   );
@@ -55,12 +53,7 @@ export function NavUser() {
       <SidebarMenuItem>
         <DropdownMenu>
           <DropdownMenuTrigger
-            render={
-              <SidebarMenuButton
-                size="lg"
-                className="data-popup-open:bg-sidebar-accent"
-              />
-            }
+            render={<SidebarMenuButton size="lg" className="data-popup-open:bg-sidebar-accent" />}
           >
             {userBlock}
             <ChevronsUpDown className="ml-auto size-4" />

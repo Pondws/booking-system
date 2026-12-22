@@ -1,13 +1,8 @@
-import {
-  ExecutionContext,
-  Injectable,
-  CanActivate,
-  UnauthorizedException,
-} from '@nestjs/common';
-import { Reflector } from '@nestjs/core';
-import { AuthService } from './auth.service';
-import { AuthedRequest, IS_PUBLIC } from './decorators';
-import { SESSION_COOKIE } from './auth.controller';
+import { ExecutionContext, Injectable, CanActivate, UnauthorizedException } from "@nestjs/common";
+import { Reflector } from "@nestjs/core";
+import { AuthService } from "./auth.service";
+import { AuthedRequest, IS_PUBLIC } from "./decorators";
+import { SESSION_COOKIE } from "./auth.controller";
 
 @Injectable()
 export class SessionGuard implements CanActivate {

@@ -16,11 +16,7 @@ export const createHolidaySchema = z
   .object({
     startDate: dateSchema,
     endDate: dateSchema,
-    note: z
-      .string()
-      .trim()
-      .max(200, { error: "หมายเหตุยาวได้ไม่เกิน 200 ตัวอักษร" })
-      .optional(),
+    note: z.string().trim().max(200, { error: "หมายเหตุยาวได้ไม่เกิน 200 ตัวอักษร" }).optional(),
   })
   .superRefine((h, ctx) => {
     if (h.endDate < h.startDate) {

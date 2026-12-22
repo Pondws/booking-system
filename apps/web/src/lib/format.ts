@@ -46,9 +46,7 @@ export function formatDay(date: string) {
 
 /** "พฤ. 31 ธ.ค. 2569" หรือ "พฤ. 24 ธ.ค. 2569 – ส. 26 ธ.ค. 2569" */
 export function formatDayRange(start: string, end: string) {
-  return start === end
-    ? formatDay(start)
-    : `${formatDay(start)} – ${formatDay(end)}`;
+  return start === end ? formatDay(start) : `${formatDay(start)} – ${formatDay(end)}`;
 }
 
 /** วันนี้ตามเวลาร้าน เช่น "2026-12-22" */

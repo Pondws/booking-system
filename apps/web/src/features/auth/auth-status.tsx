@@ -7,8 +7,7 @@ export function AuthStatus() {
   const { data: me, isPending } = useMe();
   const logout = useLogout();
 
-  if (isPending)
-    return <p className="text-sm text-muted-foreground">กำลังตรวจสอบ…</p>;
+  if (isPending) return <p className="text-sm text-muted-foreground">กำลังตรวจสอบ…</p>;
   if (!me)
     return (
       <Link href="/login" className="underline">

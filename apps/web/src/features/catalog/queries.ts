@@ -53,8 +53,7 @@ export function useSetServiceStatus() {
 export function useCreateService() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (body: CreateServiceInput) =>
-      apiPost(paths.shopServices, body, serviceSchema),
+    mutationFn: (body: CreateServiceInput) => apiPost(paths.shopServices, body, serviceSchema),
     onSuccess: () => qc.invalidateQueries({ queryKey: catalogKeys.all }),
   });
 }

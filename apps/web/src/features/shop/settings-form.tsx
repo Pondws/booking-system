@@ -3,11 +3,7 @@
 import { TextField } from "@/components/form/text-field";
 import { Button } from "@/components/ui/button";
 import { useShopSettings, useUpdateShopSettings } from "./settings-queries";
-import {
-  ShopSettings,
-  shopSettingSchema,
-  UpdateShopSettingInput,
-} from "@booking/shared";
+import { ShopSettings, shopSettingSchema, UpdateShopSettingInput } from "@booking/shared";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ErrorState } from "@/components/error-state";
@@ -44,8 +40,7 @@ const FIELDS: {
 export function SettingsSection() {
   const { data, error, isPending, refetch } = useShopSettings();
   if (error) return <ErrorState error={error} onRetry={() => refetch()} />;
-  if (isPending)
-    return <Skeleton className="h-72 w-full max-w-md rounded-xl" />;
+  if (isPending) return <Skeleton className="h-72 w-full max-w-md rounded-xl" />;
   return <SettingsForm initial={data} />;
 }
 
@@ -60,10 +55,7 @@ function SettingsForm({ initial }: { initial: ShopSettings }) {
 
   const onSubmit = form.handleSubmit(async (values) => {
     const patch: UpdateShopSettingInput = Object.fromEntries(
-      FIELDS.filter((f) => dirtyFields[f.name]).map((f) => [
-        f.name,
-        values[f.name],
-      ]),
+      FIELDS.filter((f) => dirtyFields[f.name]).map((f) => [f.name, values[f.name]]),
     );
     try {
       const saved = await update.mutateAsync(patch);
@@ -75,8 +67,7 @@ function SettingsForm({ initial }: { initial: ShopSettings }) {
         const field = FIELDS.find((f) => f.name === path)?.name;
         form.setError(field ?? "root", { message });
       }
-      if (issues.length === 0)
-        form.setError("root", { message: errorMessage(error) });
+      if (issues.length === 0) form.setError("root", { message: errorMessage(error) });
     }
   });
 

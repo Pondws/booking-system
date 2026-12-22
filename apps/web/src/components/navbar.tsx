@@ -39,10 +39,7 @@ export function Navbar({
   return (
     <header className="sticky top-0 z-20 border-b bg-background/95 backdrop-blur">
       <div className="page-container flex h-16 items-center gap-4">
-        <Link
-          href={brandHref}
-          className="flex shrink-0 items-center gap-2.5 font-bold"
-        >
+        <Link href={brandHref} className="flex shrink-0 items-center gap-2.5 font-bold">
           <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
             {brandIcon}
           </span>
@@ -79,25 +76,18 @@ function UserMenu() {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger
-        render={<Button variant="ghost" className="gap-2 px-2" />}
-      >
+      <DropdownMenuTrigger render={<Button variant="ghost" className="gap-2 px-2" />}>
         <Avatar className="size-8 rounded-lg">
           <AvatarFallback className="rounded-lg">{initial}</AvatarFallback>
         </Avatar>
         <span className="hidden max-w-32 truncate sm:inline">{me.name}</span>
-        <ChevronDown
-          className="size-4 text-muted-foreground"
-          aria-hidden="true"
-        />
+        <ChevronDown className="size-4 text-muted-foreground" aria-hidden="true" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-56">
         <DropdownMenuGroup>
           <DropdownMenuLabel className="flex flex-col font-normal">
             <span className="truncate font-medium">{me.name}</span>
-            <span className="truncate text-xs text-muted-foreground">
-              {me.email}
-            </span>
+            <span className="truncate text-xs text-muted-foreground">{me.email}</span>
           </DropdownMenuLabel>
         </DropdownMenuGroup>
         {isShopUser && (

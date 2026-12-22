@@ -32,9 +32,7 @@ type Service = z.output<typeof serviceSchema>;
 type FormIn = z.input<typeof createServiceSchema>;
 type FormOut = z.output<typeof createServiceSchema>;
 
-const DURATIONS = [
-  15, 20, 30, 45, 60, 75, 90, 120, 150, 180, 240, 300, 360, 480,
-];
+const DURATIONS = [15, 20, 30, 45, 60, 75, 90, 120, 150, 180, 240, 300, 360, 480];
 const durationItems = DURATIONS.map((m) => ({
   value: String(m),
   label: formatDuration(m),
@@ -69,9 +67,7 @@ export function ServiceFormDialog({ service, open, onOpenChange }: Props) {
     try {
       if (service) {
         const patch = Object.fromEntries(
-          Object.entries(values).filter(
-            ([k]) => dirtyFields[k as keyof FormOut],
-          ),
+          Object.entries(values).filter(([k]) => dirtyFields[k as keyof FormOut]),
         );
         if (Object.keys(patch).length === 0) return onOpenChange(false);
         await update.mutateAsync({ id: service.id, body: patch });
@@ -83,11 +79,7 @@ export function ServiceFormDialog({ service, open, onOpenChange }: Props) {
       onOpenChange(false);
     } catch (err) {
       if (err instanceof ApiError && err.status === 409) {
-        form.setError(
-          "name",
-          { message: "มีบริการชื่อนี้อยู่แล้ว" },
-          { shouldFocus: true },
-        );
+        form.setError("name", { message: "มีบริการชื่อนี้อยู่แล้ว" }, { shouldFocus: true });
       } else {
         form.setError("root", { message: errorMessage(err) });
       }
@@ -100,9 +92,7 @@ export function ServiceFormDialog({ service, open, onOpenChange }: Props) {
         <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
           <DialogHeader>
             <DialogTitle>{service ? "แก้ไขบริการ" : "เพิ่มบริการ"}</DialogTitle>
-            <DialogDescription>
-              ลูกค้าจะเห็นชื่อ ระยะเวลา และราคานี้ตอนจอง
-            </DialogDescription>
+            <DialogDescription>ลูกค้าจะเห็นชื่อ ระยะเวลา และราคานี้ตอนจอง</DialogDescription>
           </DialogHeader>
 
           <TextField
@@ -191,11 +181,7 @@ export function ServiceFormDialog({ service, open, onOpenChange }: Props) {
           )}
 
           <DialogFooter>
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => onOpenChange(false)}
-            >
+            <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
               ยกเลิก
             </Button>
             <Button type="submit" disabled={isSubmitting}>

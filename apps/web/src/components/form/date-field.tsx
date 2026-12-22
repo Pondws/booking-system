@@ -5,17 +5,8 @@ import { CalendarDays } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Label } from "@/components/ui/label";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
-import {
-  fromDateString,
-  outsideRange,
-  thaiCalendar,
-  toDateString,
-} from "@/lib/date";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { fromDateString, outsideRange, thaiCalendar, toDateString } from "@/lib/date";
 import { formatDay } from "@/lib/format";
 
 type DateFieldProps = {
@@ -62,9 +53,7 @@ export function DateField({
               variant="outline"
               aria-invalid={!!error}
               aria-describedby={error ? errorId : undefined}
-              className={
-                value ? "justify-start" : "justify-start text-muted-foreground"
-              }
+              className={value ? "justify-start" : "justify-start text-muted-foreground"}
             />
           }
         >
@@ -79,13 +68,7 @@ export function DateField({
               onChange(d ? toDateString(d) : "");
               setOpen(false);
             }}
-            defaultMonth={
-              value
-                ? fromDateString(value)
-                : min
-                  ? fromDateString(min)
-                  : undefined
-            }
+            defaultMonth={value ? fromDateString(value) : min ? fromDateString(min) : undefined}
             disabled={outsideRange(min, max)}
           />
         </PopoverContent>

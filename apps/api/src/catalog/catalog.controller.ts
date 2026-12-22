@@ -1,6 +1,6 @@
-import { Body, Controller, Get, Param, Patch, Post } from '@nestjs/common';
-import { CatalogService } from './catalog.service';
-import { CurrentUser, Public, Roles } from '../auth/decorators';
+import { Body, Controller, Get, Param, Patch, Post } from "@nestjs/common";
+import { CatalogService } from "./catalog.service";
+import { CurrentUser, Public, Roles } from "../auth/decorators";
 import {
   createServiceSchema,
   updateServiceSchema,
@@ -10,22 +10,22 @@ import {
   type UpdateServiceInput,
   shopSlugSchema,
   idSchema,
-} from '@booking/shared';
-import { shopIdOf } from '../common/shop-id-of';
+} from "@booking/shared";
+import { shopIdOf } from "../common/shop-id-of";
 
-@Controller('shops/:slug/services')
+@Controller("shops/:slug/services")
 export class PublicServicesController {
   constructor(private readonly catalog: CatalogService) {}
 
   @Public()
   @Get()
-  list(@Param('slug', { schema: shopSlugSchema }) slug: string) {
+  list(@Param("slug", { schema: shopSlugSchema }) slug: string) {
     return this.catalog.listPublic(slug);
   }
 }
 
-@Roles('OWNER')
-@Controller('shop/services')
+@Roles("OWNER")
+@Controller("shop/services")
 export class ShopServicesController {
   constructor(private readonly catalog: CatalogService) {}
 
@@ -42,10 +42,10 @@ export class ShopServicesController {
     return this.catalog.create(shopIdOf(user), body);
   }
 
-  @Patch(':id')
+  @Patch(":id")
   update(
     @CurrentUser() user: PublicUser,
-    @Param('id', { schema: idSchema }) id: string,
+    @Param("id", { schema: idSchema }) id: string,
     @Body({ schema: updateServiceSchema }) body: UpdateServiceInput,
   ): Promise<Service> {
     return this.catalog.update(shopIdOf(user), id, body);

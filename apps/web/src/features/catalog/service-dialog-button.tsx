@@ -20,11 +20,7 @@ export function AddServiceButton() {
   );
 }
 
-export function EditServiceButton({
-  service,
-}: {
-  service: z.output<typeof serviceSchema>;
-}) {
+export function EditServiceButton({ service }: { service: z.output<typeof serviceSchema> }) {
   const [open, setOpen] = useState(false);
   return (
     <>
@@ -36,9 +32,7 @@ export function EditServiceButton({
       >
         <Pencil />
       </Button>
-      {open && (
-        <ServiceFormDialog service={service} open onOpenChange={setOpen} />
-      )}
+      {open && <ServiceFormDialog service={service} open onOpenChange={setOpen} />}
     </>
   );
 }
