@@ -18,12 +18,12 @@ function toHoliday(r: HolidayRow): Holiday {
     startDate: fromDbDate(r.startDate),
     endDate: fromDbDate(r.endDate),
     note: r.note,
-  }
-};
+  };
+}
 
 @Injectable()
 export class HolidayService {
-  constructor(private readonly prisma: PrismaService) { }
+  constructor(private readonly prisma: PrismaService) {}
 
   private async today(shopId: string): Promise<string> {
     const { timezone } = await this.prisma.shop.findUniqueOrThrow({

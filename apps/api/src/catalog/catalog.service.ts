@@ -34,8 +34,8 @@ function toService(r: ServiceRow): Service {
     durationMin: r.durationMin,
     price: r.price.toFixed(2),
     status: r.status,
-  }
-};
+  };
+}
 
 const toPublicService = (r: PublicServiceRow): PublicService => ({
   id: r.id,
@@ -46,7 +46,7 @@ const toPublicService = (r: PublicServiceRow): PublicService => ({
 
 @Injectable()
 export class CatalogService {
-  constructor(private readonly prisma: PrismaService) { }
+  constructor(private readonly prisma: PrismaService) {}
 
   async listPublic(slug: string): Promise<PublicService[]> {
     const shop = await this.prisma.shop.findUnique({

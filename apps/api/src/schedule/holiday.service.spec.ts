@@ -27,7 +27,7 @@ describe("todayIn", () => {
 
 describe("createHolidaySchema", () => {
   function ok(v: unknown) {
-    return  createHolidaySchema.safeParse(v).success;
+    return createHolidaySchema.safeParse(v).success;
   }
 
   it.each([

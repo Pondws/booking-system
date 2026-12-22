@@ -5,11 +5,11 @@ function h(weekday: number, openMin: number, closeMin: number) {
     weekday,
     openMin,
     closeMin,
-  }
-};
+  };
+}
 function parse(hours: unknown[]) {
-  return putHoursSchema.safeParse({ hours })
-};
+  return putHoursSchema.safeParse({ hours });
+}
 
 describe("putHoursSchema", () => {
   describe("ทางปกติ", () => {
