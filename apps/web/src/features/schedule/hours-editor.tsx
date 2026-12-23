@@ -145,8 +145,7 @@ function HoursForm({ initial }: { initial: BusinessHour[] }) {
 
       {changedElsewhere && (
         <p role="status" className="max-w-2xl rounded-lg border bg-muted p-3 text-sm">
-          มีการแก้ไขเวลาทำการจากที่อื่น{" "}
-          {dirty ? "กดยกเลิกการแก้ไขเพื่อโหลดค่าล่าสุด หรือบันทึกเพื่อแทนที่" : ""}
+          มีการแก้ไขเวลาทำการจากที่อื่น {dirty ? "กดยกเลิกการแก้ไขเพื่อโหลดค่าล่าสุด หรือบันทึกเพื่อแทนที่" : ""}
           {!dirty && (
             <Button type="button" variant="link" className="h-auto p-0" onClick={handleCancel}>
               โหลดค่าล่าสุด
