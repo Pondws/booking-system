@@ -17,6 +17,7 @@ import {
   MINUTES_PER_DAY,
   NO_ERRORS,
   fieldKey,
+  hoursKey,
   nextRange,
   toDays,
   toFormErrors,
@@ -46,6 +47,7 @@ export function HoursEditor() {
 
 function HoursForm({ initial }: { initial: BusinessHour[] }) {
   const [days, setDays] = useState(() => toDays(initial));
+  const [savedKey, setSavedKey] = useState(() => hoursKey(toDays(initial)));
   const [submitted, setSubmitted] = useState(false);
   const save = usePutShopHours();
 
@@ -53,6 +55,8 @@ function HoursForm({ initial }: { initial: BusinessHour[] }) {
   const result = putHoursSchema.safeParse({ hours });
   const errors =
     submitted && !result.success ? toFormErrors(result.error.issues, slots) : NO_ERRORS;
+  const dirty = JSON.stringify(hours) !== savedKey;
+  const changedElsewhere = hoursKey(toDays(initial)) !== savedKey;
 
   function updateDay(weekday: number, change: (d: Day) => Day) {
     setDays((prev) => prev.map((d) => (d.weekday === weekday ? change(d) : d)));
@@ -88,6 +92,13 @@ function HoursForm({ initial }: { initial: BusinessHour[] }) {
     });
   }
 
+  function resetTo(source: BusinessHour[]) {
+    const next = toDays(source);
+    setDays(next);
+    setSavedKey(hoursKey(next));
+    setSubmitted(false);
+  }
+
   function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
     setSubmitted(true);
@@ -104,17 +115,45 @@ function HoursForm({ initial }: { initial: BusinessHour[] }) {
     });
   }
 
+  function handleCancel() {
+    resetTo(initial);
+  }
+
   return (
     <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
       <Header
         title={HOURS_TITLE}
         description={HOURS_DESCRIPTION}
         actions={
-          <Button type="submit" disabled={save.isPending}>
-            {save.isPending ? "กำลังบันทึก…" : "บันทึก"}
-          </Button>
+          <>
+            {dirty && (
+              <Button
+                type="button"
+                variant="outline"
+                disabled={save.isPending}
+                onClick={handleCancel}
+              >
+                ยกเลิกการแก้ไข
+              </Button>
+            )}
+            <Button type="submit" disabled={!dirty || save.isPending}>
+              {save.isPending ? "กำลังบันทึก…" : "บันทึก"}
+            </Button>
+          </>
         }
       />
+
+      {changedElsewhere && (
+        <p role="status" className="max-w-2xl rounded-lg border bg-muted p-3 text-sm">
+          มีการแก้ไขเวลาทำการจากที่อื่น{" "}
+          {dirty ? "กดยกเลิกการแก้ไขเพื่อโหลดค่าล่าสุด หรือบันทึกเพื่อแทนที่" : ""}
+          {!dirty && (
+            <Button type="button" variant="link" className="h-auto p-0" onClick={handleCancel}>
+              โหลดค่าล่าสุด
+            </Button>
+          )}
+        </p>
+      )}
 
       {errors.general.map((m) => (
         <p key={m} role="alert" className="text-sm text-destructive">

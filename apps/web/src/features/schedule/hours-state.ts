@@ -76,3 +76,7 @@ export function toFormErrors(issues: Issue[], slots: Slot[]): FormErrors {
   }
   return { byDay, general };
 }
+
+export function hoursKey(days: Day[]): string {
+  return JSON.stringify(toHours(days).hours);
+}
