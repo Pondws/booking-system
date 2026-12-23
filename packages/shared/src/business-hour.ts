@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 const WEEKDAY_TH = ["", "จันทร์", "อังคาร", "พุธ", "พฤหัสบดี", "ศุกร์", "เสาร์", "อาทิตย์"];
+export const MAX_RANGES_PER_DAY = 3;
 
 export const weekdaySchema = z
   .int({ error: "วันไม่ถูกต้อง" })
@@ -64,7 +65,7 @@ const hoursListSchema = z
         }
       }
 
-      if (rangesAfterMerge > 3) {
+      if (rangesAfterMerge > MAX_RANGES_PER_DAY) {
         ctx.addIssue({
           code: "custom",
           message: `วัน${WEEKDAY_TH[weekday]}มีได้ไม่เกิน 3 ช่วง`,

@@ -50,6 +50,18 @@ export async function apiPostVoid(path: string, body?: unknown): Promise<void> {
   }
 }
 
+export async function apiPut<S extends z.ZodType>(
+  path: string,
+  body: unknown,
+  schema: S,
+): Promise<z.output<S>> {
+  try {
+    return schema.parse((await http.put(path, body)).data);
+  } catch (e) {
+    rethrow(e);
+  }
+}
+
 export async function apiPatch<S extends z.ZodType>(
   path: string,
   body: unknown,

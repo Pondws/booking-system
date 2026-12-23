@@ -14,6 +14,7 @@
     "@booking/shared": "workspace:*",
     "@hookform/resolvers": "^7.0.15",
     "@tanstack/react-query": "^5.108.7",
+    "@tanstack/react-query-devtools": "^5.108.9",
     "@tanstack/react-table": "^9.3.1",
     "axios": "^1.22.0",
     "class-variance-authority": "^0.7.1",
