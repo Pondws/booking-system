@@ -14,12 +14,13 @@ import {
   SidebarRail,
 } from "@/components/ui/sidebar";
 
-import { CalendarOff, Scissors, SlidersHorizontal, Store } from "lucide-react";
+import { CalendarOff, Clock, Scissors, SlidersHorizontal, Store } from "lucide-react";
 
 const navShop: NavItem[] = [
   { title: "บริการ", url: "/shop/services", icon: Scissors },
-  { title: "กติกาการจอง", url: "/shop/settings", icon: SlidersHorizontal },
+  { title: "เวลาทำการ", url: "/shop/hours", icon: Clock },
   { title: "วันหยุด", url: "/shop/holidays", icon: CalendarOff },
+  { title: "กติกาการจอง", url: "/shop/settings", icon: SlidersHorizontal },
 ];
 
 export function AppSidebar(props: ComponentProps<typeof Sidebar>) {
