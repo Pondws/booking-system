@@ -106,8 +106,7 @@ function HoursForm({ initial }: { initial: BusinessHour[] }) {
 
     save.mutate(result.data, {
       onSuccess: (saved) => {
-        setDays(toDays(saved.hours));
-        setSubmitted(false);
+        resetTo(saved.hours);
         const merged = hours.length - saved.hours.length;
         toast(merged > 0 ? `บันทึกเวลาทำการแล้ว (รวมช่วงที่ต่อกัน ${merged} ช่วง)` : "บันทึกเวลาทำการแล้ว");
       },

@@ -36,7 +36,7 @@ type TimeFieldProps = {
 /** ตัวเลือก min..max ทีละ step + ค่าปัจจุบันที่ไม่ลงสเกล (เช่น 10:07 ที่ตั้งผ่าน API) จะได้ไม่แสดงเป็นช่องว่าง */
 function timeOptions(min: number, max: number, step: number, current: number | null) {
   const values = new Set<number>();
-  for (let m = min; m <= max; m += step) values.add(m);
+  for (let m = Math.ceil(min / step) * step; m <= max; m += step) values.add(m);
   if (current !== null) values.add(current);
   return [...values].sort((a, b) => a - b).map((m) => ({ value: String(m), label: formatMin(m) }));
 }
