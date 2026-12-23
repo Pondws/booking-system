@@ -19,6 +19,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { ApiError, errorMessage } from "@/lib/api-client";
 import { dayCount, formatDayRange, todayIn } from "@/lib/format";
 import { useDeleteHoliday, useShopHolidays } from "./queries";
+import { Header } from "@/components/header";
+import { AddHolidayButton } from "./holiday-dialog-button";
 
 export function HolidayList() {
   const { data, error, isPending, refetch } = useShopHolidays();
@@ -26,7 +28,12 @@ export function HolidayList() {
   const today = todayIn();
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-5">
+      <Header
+        title="วันหยุด"
+        description="วันที่ร้านปิดทั้งวัน แสดงเฉพาะวันหยุดที่ยังไม่ผ่านไป"
+        actions={<AddHolidayButton />}
+      />
       {error ? (
         <ErrorState error={error} onRetry={() => refetch()} />
       ) : isPending ? (
