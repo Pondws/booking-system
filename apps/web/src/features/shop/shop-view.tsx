@@ -12,6 +12,7 @@ import { formatBaht, formatDuration } from "@/lib/format";
 
 import { usePublicShop } from "./queries";
 import { usePublicServices } from "../catalog/queries";
+import { HoursCard } from "../schedule/hours-card";
 
 function isNotFound(error: unknown) {
   return error instanceof ApiError && error.status === 404;
@@ -124,7 +125,7 @@ export function ShopView({ slug }: { slug: string }) {
                 <Check className="mt-0.5 size-4 shrink-0 text-success" aria-hidden="true" />
                 ชำระเงินที่ร้าน
               </p>
-              {/* F3: ที่ตั้ง + เวลาทำการ */}
+              <HoursCard slug={slug} />
             </aside>
           </div>
         </>
