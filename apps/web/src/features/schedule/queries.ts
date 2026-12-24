@@ -3,6 +3,7 @@ import {
   businessHourSchema,
   CreateHolidayInput,
   holidaySchema,
+  publicHoursSchema,
   PutHoursInput,
 } from "@booking/shared";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -12,12 +13,15 @@ const paths = {
   holidays: "/shop/holidays",
   holiday: (id: string) => `/shop/holidays/${encodeURIComponent(id)}`,
   hours: "/shop/hours",
+  publicHours: (slug: string) => `/shops/${encodeURIComponent(slug)}/hours`,
 } as const;
 
 export const scheduleKeys = {
   all: ["schedule"] as const,
   holidays: () => [...scheduleKeys.all, "holiday"] as const,
   hours: () => [...scheduleKeys.all, "hours"] as const,
+  public: () => [...scheduleKeys.all, "public"] as const,
+  publicHours: (slug: string) => [...scheduleKeys.public(), slug, "hours"] as const,
 };
 
 const hoursResponse = z.object({ hours: businessHourSchema.array() });
@@ -56,6 +60,16 @@ export function usePutShopHours() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (body: PutHoursInput) => apiPut(paths.hours, body, hoursResponse),
-    onSuccess: (data) => qc.setQueryData(scheduleKeys.hours(), data),
+    onSuccess: (data) => {
+      qc.setQueryData(scheduleKeys.hours(), data);
+      qc.invalidateQueries({ queryKey: scheduleKeys.public() });
+    },
+  });
+}
+
+export function usePublicHours(slug: string) {
+  return useQuery({
+    queryKey: scheduleKeys.publicHours(slug),
+    queryFn: () => apiGet(paths.publicHours(slug), publicHoursSchema),
   });
 }
